@@ -12,3 +12,4 @@ recordings
 e2e/.state/
 test-results/
 playwright-report/
+dist-cloud

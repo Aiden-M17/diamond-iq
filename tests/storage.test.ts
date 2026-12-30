@@ -1,0 +1,27 @@
+import 'fake-indexeddb/auto'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { mergeValue } from '../src/storage/cloud.ts'
+import { derive, Store } from '../src/storage/store.ts'
+import type { Profile } from '../src/engine/types.ts'
+
+const profile: Profile = { alias: 'Ace', positions: ['P'], bats: 'left', throws: 'left', experience: 'some', goals: ['pitching'], minutes: [15, 15, 15, 15, 15, 15, 15] }
+let n = 0; const made = async (at = '2026-12-30T15:00:00Z') => { const s = new Store(); s.now = () => new Date(at); await s.init(`t${n++}`); return s }
+const place = (s: Store) => { const academies = ['hitting', 'pitching', 'infield', 'outfield', 'baserunning', 'iq', 'athletic', 'recovery', 'mental', 'analytics'] as const; s.record(...Array.from({ length: 80 }, (_, i) => ({ type: 'attempt_recorded' as const, subject: `q${i}`, payload: { exercise: `q${i}`, version: 1, concept: 'x', academy: academies[i % 10]!, tier: 2 as const, credit: (i % 2) as 0 | 1, confidence: 'fairly' as const, context: 'assessment' as const, session: 'a1', ms: 0 } })), { type: 'assessment_completed', subject: 'a1', payload: { mode: 'full', contentVersion: 1 } }) }
+describe('store', () => {
+  let s: Store; beforeEach(async () => { s = await made() })
+  it('keeps events and values after reopening', async () => { place(s); s.set('profile', profile); await s.settled(); const t = new Store(); await t.init(s.state.scope); expect(t.state.events).toHaveLength(81); expect(t.state.values.profile).toEqual(profile); expect(t.state.pending).toBe(81) })
+  it('gives no plan before placement', () => { s.set('profile', profile); expect(s.ensurePlan()).toBeNull() })
+  it('makes one plan and one history entry however often it is asked', () => { s.set('profile', profile); place(s); const a = s.ensurePlan(); for (let i = 0; i < 5; i++) expect(s.ensurePlan()).toBe(a); expect(s.state.values.history).toHaveLength(1); expect(a!.days).toHaveLength(7) })
+  it('catches up after the app was closed past a Saturday, including over the clock change', () => { s.set('profile', profile); place(s); const first = s.ensurePlan()!; s.now = () => new Date('2027-01-02T12:59:00Z'); expect(s.ensurePlan()).toBe(first); s.now = () => new Date('2027-01-02T13:01:00Z'); expect(s.ensurePlan()!.week_key).toBe('2027-01-02'); s.now = () => new Date('2027-03-20T11:59:00Z'); expect(s.ensurePlan()!.week_key).toBe('2027-03-13'); s.now = () => new Date('2027-03-20T12:01:00Z'); expect(s.ensurePlan()!.week_key).toBe('2027-03-20') })
+  it('does not go back when the device clock does', () => { s.set('profile', profile); place(s); const p = s.ensurePlan()!; s.now = () => new Date('2026-11-01T12:00:00Z'); expect(s.ensurePlan()!.week_key).toBe(p.week_key) })
+  it('merges events once by ID', async () => { place(s); await s.settled(); await s.mergeEvents(s.state.events, true); await s.mergeEvents(s.state.events, false); expect(s.state.events).toHaveLength(81); expect(s.state.pending).toBe(81) })
+  it('restores a backup, twice, without duplicates, and never replaces newer choices', async () => { s.set('profile', profile); place(s); s.ensurePlan(); const file = JSON.parse(JSON.stringify(s.backup())); const t = await made(); t.set('profile', { ...profile, alias: 'Mine' }); expect(await t.restore(file)).toEqual({ ok: true, added: 81 }); expect(await t.restore(file)).toEqual({ ok: true, added: 0 }); expect(t.state.values.profile!.alias).toBe('Mine'); expect(t.state.values.plans).toEqual(s.state.values.plans) })
+  it('rejects damaged or hostile backups whole', async () => { place(s); const good = JSON.parse(JSON.stringify(s.backup())); for (const bad of [null, 5, {}, { ...good, version: 9 }, { ...good, events: [{ ...good.events[0], event_id: 'x' }] }, { ...good, events: [{ ...good.events[0], payload: { credit: 50 } }] }, { ...good, values: { profile: { ...profile, alias: '<img src=x>' } } }]) { const t = await made(); expect((await t.restore(bad)).ok).toBe(false); expect(t.state.events).toHaveLength(0) } })
+  it('derives the same results from the same events in any order', async () => { place(s); const t = await made(); await t.mergeEvents([...s.state.events].reverse(), false); const w = s.week, now = s.now(); const strip = (x: ReturnType<typeof derive>) => JSON.stringify([x.ratings, x.overall, x.xp, x.streak]); expect(strip(derive(t.state, w, now))).toBe(strip(derive(s.state, w, now))) })
+  it('wipes everything', async () => { place(s); s.set('profile', profile); await s.wipe(); expect(s.state.events).toHaveLength(0); expect(s.state.values).toEqual({}) })
+})
+describe('merging two devices', () => {
+  const w = (value: unknown, updatedAt: string) => ({ value, updatedAt })
+  it('joins bookmarks and notes, and lets the later single value win', () => { expect(mergeValue('bookmarks', w(['a', 'b'], '2'), w(['b', 'c'], '1')).value).toEqual(['b', 'c', 'a']); expect((mergeValue('takeaways', w([{ id: '1', at: '1' }], '1'), w([{ id: '2', at: '0' }], '2')).value as { id: string }[]).map(x => x.id)).toEqual(['2', '1']); expect(mergeValue('profile', w('mine', '1'), w('theirs', '2')).value).toBe('theirs') })
+  it('never replaces a further-along assessment with a shorter one', () => { const s = (k: number) => ({ id: 'a', entries: Array.from({ length: k }, () => ({ state: 'answered' })) }); expect((mergeValue('assessment', w(s(5), '9'), w(s(40), '1')).value as { entries: unknown[] }).entries).toHaveLength(40) })
+})

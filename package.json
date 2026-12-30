@@ -10,6 +10,7 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:cloud": "playwright test -c playwright.cloud.config.ts",
     "test:db": "bash scripts/test-db.sh",
     "validate:content": "tsx scripts/validate-content.ts"
   },

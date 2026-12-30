@@ -15,7 +15,7 @@ export type Rate = { fps: number; variable: boolean; samples: number }
 export function estimateRate(times: readonly number[]): Rate | null {
   const d = times.slice(1).map((t, i) => t - times[i]!).filter(x => x > 0.001 && x < 0.5).sort((a, b) => a - b); if (d.length < 12) return null
   const mid = d[Math.floor(d.length / 2)]!; const one = d.filter(x => x < mid * 1.6); const mean = one.reduce((n, x) => n + x, 0) / one.length; const raw = 1 / mean; const near = COMMON.reduce((a, b) => (Math.abs(b - raw) < Math.abs(a - raw) ? b : a))
-  return { fps: Math.abs(near - raw) / raw < 0.03 ? near : Math.round(raw * 10) / 10, variable: one.filter(x => Math.abs(x - mean) > mean * 0.25).length > one.length * 0.1, samples: d.length }
+  return { fps: Math.abs(near - raw) / raw < 0.03 ? near : Math.round(raw * 10) / 10, variable: one.filter(x => Math.abs(x - mean) > Math.max(mean * 0.15, 0.0011)).length > one.length * 0.1, samples: d.length }
 }
 /** Time in the second film that matches a time in the first, given one matching moment in each. */
 export const matched = (t: number, syncA: number, syncB: number) => syncB + (t - syncA)

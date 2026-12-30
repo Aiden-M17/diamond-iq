@@ -1,0 +1,3 @@
+import { defineConfig, devices } from '@playwright/test'
+/** Team and sync tests against a local database. See e2e/cloud/lab.sh. */
+export default defineConfig({ testDir: 'e2e/cloud', testMatch: /\.lab\.ts/, timeout: 60_000, workers: 2, fullyParallel: true, reporter: 'line', use: { ...devices['Desktop Chrome'], channel: process.env.CI ? undefined : 'chrome' }, webServer: { command: 'VITE_SUPABASE_URL=http://localhost:5439 VITE_SUPABASE_PUBLISHABLE_KEY=lab npx vite build --outDir dist-cloud && bash e2e/cloud/lab.sh', url: 'http://localhost:5439/diamond-iq/', reuseExistingServer: true, timeout: 60_000 } })

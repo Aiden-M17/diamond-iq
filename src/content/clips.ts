@@ -68,9 +68,9 @@ export const clips: Clip[] = [
     marks: [{ t: 1066.1, label: 'Ball fielded low' }, { t: 1066.6, label: 'Throw to second' }, { t: 1067.9, label: 'Runner slides at second' }, { t: 1069.1, label: 'Stretch at first' }],
   }),
   game({
-    id: 'clip-inf-around-horn-side', title: 'The same play from the first-base side', start: 1088, end: 1094.3, alternative: 'clip-inf-around-horn',
+    id: 'clip-inf-around-horn-side', title: 'The same play from the first-base side', start: 1088, end: 1094.3, slowMotion: true, alternative: 'clip-inf-around-horn',
     camera: 'Low camera on the first-base side, tighter on each fielder.', observed: 'The same play as the previous angle. The infielder has the ball by about 1089.50 with the feet turning toward second. The fielder at second is above a sliding runner near 1091.30 to 1091.90. The first baseman receives near 1093.10.',
-    cannotShow: 'The whole field at once, or the call at either base.', textAlternative: 'A closer replay shows the infielder set the feet and throw, the fielder at second receiving over a slide, and the relay to first.',
+    cannotShow: 'Real elapsed time, because this replay runs slower than the live view. It also cannot show the whole field or the calls.', textAlternative: 'A closer replay shows the infielder set the feet and throw, the fielder at second receiving over a slide, and the relay to first.',
     marks: [{ t: 1088.9, label: 'Getting to the ball' }, { t: 1089.5, label: 'Ball secured, feet turning' }, { t: 1091.3, label: 'Slide at second' }, { t: 1093.1, label: 'Relay reaches first' }],
   }),
   game({

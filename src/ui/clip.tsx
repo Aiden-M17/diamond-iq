@@ -22,7 +22,7 @@ export function ClipPlayer({ id, onUnavailable, handle, showMarks = true, onTime
     return () => { clearTimeout(slow); cancelAnimationFrame(raf); el.removeEventListener('loadedmetadata', meta); el.removeEventListener('play', play); el.removeEventListener('pause', pause); el.removeEventListener('seeked', tick); el.removeEventListener('error', fail); last?.removeEventListener('error', fail); el.pause() }
   }, [c, n])
   const seek = (x: number) => { const el = v.current; if (!el || !c) return; el.pause(); el.currentTime = Math.min(c.end, Math.max(c.start, x)) }
-  useEffect(() => { handle?.({ time: () => v.current?.currentTime ?? c?.start ?? 0, seek }) }) // eslint-disable-line react-hooks/exhaustive-deps -- refreshes each render on purpose
+  useEffect(() => { handle?.({ time: () => v.current?.currentTime ?? c?.start ?? 0, seek }) })  
   useEffect(() => { if (v.current) v.current.playbackRate = speed }, [speed, state])
   if (!c) return <div className="film"><div className="err"><p>This clip is not in the current library.</p>{onUnavailable && <button className="btn" onClick={onUnavailable}>Use another question</button>}</div></div>
   const toggle = () => { const el = v.current; if (!el) return; if (!el.paused) return el.pause(); if (el.currentTime >= c.end - 0.05 || el.currentTime < c.start - 0.05) el.currentTime = c.start; void el.play().catch(() => setState('error')) }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { academyById, clipById, conceptById, lessonById, library, unitByAcademy } from '../../content/library.ts'
+import { academyById, conceptById, lessonById, library, unitByAcademy } from '../../content/library.ts'
 import { ACADEMY_IDS, type AcademyId, type Lesson } from '../../content/schema.ts'
 import { challengeOpen, lessonOpen } from '../../engine/planner.ts'
 import { plural, useApp } from '../context.tsx'
@@ -35,4 +35,3 @@ export function SavedPage() {
   const { store, v } = useApp(); const marks = (v.bookmarks ?? []).map(b => lessonById.get(b)).filter(x => !!x); const notes = [...(v.takeaways ?? [])].reverse()
   return <div className="stack lg"><h1>Saved</h1><section className="stack sm"><h2>Lessons</h2>{marks.length ? <ul className="list">{marks.map(l => <li key={l.id}><a className="item" href={`#/lesson/${l.id}`}><span className="grow t">{l.title}</span><Icon n="next" /></a></li>)}</ul> : <p className="mut">Press the bookmark in any lesson to keep it here.</p>}</section><section className="stack sm"><h2>Takeaways</h2>{notes.length ? <ul className="list">{notes.map(t => <li key={t.id} className="row between" style={{ padding: '.8rem 0', flexWrap: 'nowrap' }}><div><p>{t.text}</p><p className="small mut">{lessonById.get(t.lesson)?.title}</p></div><button className="iconbtn" aria-label={`Delete note: ${t.text}`} onClick={() => store.set('takeaways', (v.takeaways ?? []).filter(x => x.id !== t.id))}><Icon n="cross" /></button></li>)}</ul> : <p className="mut">Each lesson ends with one idea worth keeping. Yours will be listed here.</p>}</section></div>
 }
-export { clipById }

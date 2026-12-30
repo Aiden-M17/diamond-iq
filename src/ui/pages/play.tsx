@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { academyById, lessonById, unitById } from '../../content/library.ts'
+import { academyById, conceptById, lessonById, unitById } from '../../content/library.ts'
 import type { Exercise, Lesson, Step, Unit } from '../../content/schema.ts'
 import { INTERVALS } from '../../engine/mastery.ts'
 import { XP } from '../../engine/rewards.ts'
@@ -13,7 +13,7 @@ import { Bases, Icon } from '../icons.tsx'
 import { attemptPayload, challengeSet, PASS, reviewSet } from '../session.ts'
 import { Missing } from './learn.tsx'
 
-type Ans = { response: Response; confidence: Confidence }
+export type Ans = { response: Response; confidence: Confidence }
 type M = { clip?: string | undefined; diagram?: Parameters<typeof Diagram>[0]['id'] | undefined }
 const Media = ({ m }: { m: M }) => <>{m.clip && <ClipPlayer id={m.clip} />}{m.diagram && <Diagram id={m.diagram} />}</>
 const top = () => { scrollTo(0, 0); document.getElementById('main')?.focus({ preventScroll: true }) }
@@ -54,17 +54,17 @@ function Voice() {
   const [state, set] = useState<'idle' | 'on' | 'denied'>('idle'); const [url, setUrl] = useState<string | null>(null); const rec = useRef<MediaRecorder | null>(null); useEffect(() => () => { rec.current?.stream.getTracks().forEach(t => t.stop()) }, []); useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
   if (!('MediaRecorder' in globalThis) || !navigator.mediaDevices) return null
   const start = async () => { try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const parts: Blob[] = []; const r = new MediaRecorder(stream); rec.current = r; r.ondataavailable = e => parts.push(e.data); r.onstop = () => { stream.getTracks().forEach(t => t.stop()); setUrl(URL.createObjectURL(new Blob(parts, { type: r.mimeType }))); set('idle') }; r.start(); set('on') } catch { set('denied') } }
-  return <details><summary>Say it out loud instead</summary><div className="stack sm">{state === 'on' ? <button className="btn" onClick={() => rec.current?.stop()}>Stop recording</button> : <button className="btn" onClick={() => void start()}>{url ? 'Record again' : 'Record my voice'}</button>}{url && <audio controls src={url} aria-label="Your recording" />}{state === 'denied' && <p className="note warn" role="status">The microphone is not available. You can allow it in your browser settings, or type instead.</p>}<p className="small mut">The recording never leaves this page and is deleted when you move on.</p></div></details>
+  return <details><summary>Say it out loud instead</summary><div className="stack sm">{state === 'on' ? <button className="btn" onClick={() => rec.current?.stop()}>Stop recording</button> : <button className="btn" onClick={() => void start()}>{url ? 'Record again' : 'Record my voice'}</button>}{url && /* eslint-disable-line jsx-a11y/media-has-caption -- the player just recorded this */ <audio controls src={url} aria-label="Your recording" />}{state === 'denied' && <p className="note warn" role="status">The microphone is not available. You can allow it in your browser settings, or type instead.</p>}<p className="small mut">The recording never leaves this page and is deleted when you move on.</p></div></details>
 }
 function Closing({ l, head, onBack, onDone }: { l: Lesson; head: React.ReactNode; onBack: () => void; onDone: (t: string) => void }) { const [t, set] = useState(l.takeaway); return <div className="stack lg">{head}<h1>Keep one idea</h1><div className="field"><label htmlFor="tk">Takeaway. Put it in your own words if you like.</label><textarea id="tk" className="in" value={t} maxLength={500} onChange={e => set(e.target.value)} /></div><p className="note"><b>If you want more:</b> {l.stretch}</p><div className="row between"><button className="btn" onClick={onBack}>Back</button><button className="btn pri" onClick={() => onDone(t)}>Save and finish</button></div></div> }
 
-type SetProps = { title: string; intro: React.ReactNode; items: Exercise[]; unit: Unit; context: 'challenge' | 'review'; after: 'each' | 'end'; onFinish: (credits: number) => void; result: (credits: number) => React.ReactNode }
-export function QuestionSet({ title, intro, items, unit, context, after, onFinish, result }: SetProps) {
+type SetProps = { title: string; intro: React.ReactNode; items: Exercise[]; unit?: Unit; back?: { href: string; label: string }; context: 'challenge' | 'review'; after: 'each' | 'end'; onFinish: (credits: number, answers: Ans[]) => void; result: (credits: number) => React.ReactNode }
+export function QuestionSet({ title, intro, items, unit, back, context, after, onFinish, result }: SetProps) {
   const { store } = useApp(); const [i, setI] = useState(-1); const [ans, setAns] = useState<Ans[]>([]); const [show, setShow] = useState(false); const [session] = useState(() => crypto.randomUUID()); const credits = ans.reduce((n, a, k) => n + score(items[k]!, a.response).credit, 0)
-  const go2 = (n: number) => { setShow(false); setI(n); top(); if (n === items.length) onFinish(credits) }
-  if (i < 0) return <div className="stack lg"><a className="row small" href={`#/learn/${unit.academy}`}><Icon n="back" />{academyById.get(unit.academy)!.name}</a><h1>{title}</h1>{intro}<button className="btn pri" onClick={() => go2(0)}>Start</button></div>
+  const go2 = (n: number) => { setShow(false); setI(n); top(); if (n === items.length) onFinish(credits, ans) }
+  if (i < 0) return <div className="stack lg"><a className="row small" href={back?.href ?? `#/learn/${unit!.academy}`}><Icon n="back" />{back?.label ?? academyById.get(unit!.academy)!.name}</a><h1>{title}</h1>{intro}<button className="btn pri" onClick={() => go2(0)}>Start</button></div>
   if (i >= items.length) return <div className="stack lg">{result(credits)}{after === 'end' && <section className="stack"><h2>Your answers explained</h2>{items.map((x, k) => <details key={x.id}><summary><span className="grow">{k + 1}. {x.prompt.slice(0, 90)}{x.prompt.length > 90 ? '…' : ''}</span></summary><Feedback ex={x} {...ans[k]!} /></details>)}</section>}</div>
-  const ex = items[i]!; const reply = (response: Response, confidence: Confidence, ms: number) => { setAns([...ans, { response, confidence }]); store.record({ type: 'attempt_recorded', subject: ex.id, payload: attemptPayload(ex, unit.academy, response, confidence, context, session, ms) }); if (after === 'each') { setShow(true); top() } else { setI(i + 1); top(); if (i + 1 === items.length) onFinish(credits + score(ex, response).credit) } }
+  const ex = items[i]!; const reply = (response: Response, confidence: Confidence, ms: number) => { setAns([...ans, { response, confidence }]); store.record({ type: 'attempt_recorded', subject: ex.id, payload: attemptPayload(ex, unit?.academy ?? conceptById.get(ex.concept)!.academy, response, confidence, context, session, ms) }); if (after === 'each') { setShow(true); top() } else { setI(i + 1); top(); if (i + 1 === items.length) onFinish(credits + score(ex, response).credit, [...ans, { response, confidence }]) } }
   return <div className="stack"><p className="small mut num">Question {i + 1} of {items.length}</p><h1 className="sr">{title}</h1>{show ? <><p className="prompt">{ex.prompt}</p><Feedback ex={ex} {...ans[i]!} /><button className="btn pri" onClick={() => go2(i + 1)}>{i + 1 === items.length ? 'Finish' : 'Next question'}</button></> : <ExerciseView key={ex.id} ex={ex} onAnswer={reply} />}</div>
 }
 export function ChallengePage({ id }: { id: string }) { const u = unitById.get(id); return u ? <Challenge key={id} u={u} /> : <Missing /> }

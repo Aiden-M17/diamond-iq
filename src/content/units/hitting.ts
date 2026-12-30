@@ -50,7 +50,7 @@ export const unit: Unit = {
     branch({ id: 'hit-u1-c5-slow-reliever', concept: 'hit-swing-decision', tier: 4,
       prompt: 'A hard thrower leaves the game. The new pitcher is much slower. You have runners on first and second with one out, and the count is 1-1.',
       explanation: 'Landing in control gives you time to judge the pitch. Then grade the choice to swing separately from where the ball fell.',
-      limitation: 'These are coaching judgements. Hitters use different cues to handle a change of speed.' }, [
+      limitation: 'These are coaching judgments. Hitters use different cues to handle a change of speed.' }, [
       ['down', 'Your front foot is down and the pitch is still well out in front of the plate. What helps you most?', [
         ['Start the hands now, because the foot is down', 0, 'Landing is not a signal to swing. Starting now puts the barrel out ahead of the ball.', 'grade'],
         ['Lift the foot again to restart your timing', 0, 'There is no time to repeat the stride, and you would give up your base.', 'grade'],
@@ -99,9 +99,9 @@ export const unit: Unit = {
       ['Replays always start at the wrong time', 0, 'Some replays include the whole move. This one does not.'],
     ],
     [
-      ['A longer clip that includes the release', 1, 'Yes. It lets you compare the start with the pitch.'],
-      ['A closer view of the bat after contact', 0, 'That comes too late to show the start.'],
-      ['The exit velocity of the ball', 0, 'Exit velocity describes contact. It cannot place the start of the gather.'],
+      ['The start of the gather and the release are not shown', 1, 'Yes. You need both to call the start early or late.'],
+      ['The bat after contact is not shown', 0, 'That comes too late to show the start.'],
+      ['The exit velocity is not shown', 0, 'Exit velocity describes contact. It cannot place the start of the gather.'],
     ]),
     frame({ id: 'hit-u1-r5-turn', concept: 'hit-sequence', tier: 3, clip: 'clip-hit-back',
       prompt: 'Contact and hands are hard to see from here. Find the moment when the body turn is clearly under way.',
@@ -111,7 +111,7 @@ export const unit: Unit = {
     choice('myth', { id: 'hit-u1-r6-earlier-better', concept: 'hit-stride-landing', tier: 4,
       prompt: '"If landing on time is good, landing as early as possible is better." What is the best response?',
       explanation: 'You want enough time to judge the ball and still move into the swing. Much too early can cost rhythm, while too late leaves no time.',
-      limitation: 'This is coaching judgement. There is no single landing time that fits every hitter.' }, [
+      limitation: 'This is coaching judgment. There is no single landing time that fits every hitter.' }, [
       ['Agree, since extra time can never hurt a hitter', 0, 'Waiting too long after landing can leave a hitter stuck or drifting forward.'],
       ['Disagree, since the front foot has no effect on timing', 0, 'It is one of the clearest timing events you can see.'],
       ['Agree, but only with two strikes', 0, 'Some hitters simplify with two strikes, but that does not make the earliest landing best.'],
@@ -129,7 +129,7 @@ export const lessons: Lesson[] = [
       read('Predict first', [
         'A swing is about to start. What will leave its place first: the front foot, or the hands going forward? Pick one before you play the next clip.',
         'The gather, or load, is the quiet move that comes before the swing. Weight and hands collect while the front foot gets ready to stride.',
-        'Reviews of hitting describe the stride first, then the drive and the fast part of the swing. A leg kick, a toe tap and a small heel lift can all do the job. Which one suits you is a coaching judgement.',
+        'Reviews of hitting describe the stride first, then the drive and the fast part of the swing. A leg kick, a toe tap and a small heel lift can all do the job. Which one suits you is a coaching judgment.',
       ], ['src-hit-phases'], { diagram: 'sequence-chain' }),
       watch('Full speed first', 'clip-hit-front-live', 'Watch once without pausing and check your prediction. On the second look, follow only the front foot. On the third, follow only the hands.', [
         [4.1, 'The front foot is in the air. The hands have not started forward.'],
@@ -152,7 +152,6 @@ export const lessons: Lesson[] = [
         ['There is no gather, because the foot never left the ground', 0, 'A small heel lift can still be a gather. Size is a style choice.'],
       ])),
       watch('Another hitter, another view', 'clip-hit-back', 'Now a right-handed hitter from behind. Watch at full speed first. What can you follow easily, and what disappears?', [
-        [5.5, 'The front foot leaves the ground.'],
         [5.73, 'The foot reaches forward.'],
         [5.88, 'The front foot is down.'],
         [6.06, 'The turn is under way. Before this, the body hides the hands and bat.'],
@@ -211,7 +210,6 @@ export const lessons: Lesson[] = [
       ], [], { clip: 'clip-hit-front-live' }),
       watch('Find the landing at full speed', 'clip-hit-back', 'Watch once without pausing. Say "down" out loud when the front foot lands. Then step through it. Were you early or late?', [
         [5.73, 'The foot is reaching. It is close to the ground but not down.'],
-        [5.88, 'The front foot is down. The stride is over.'],
         [6.06, 'The turn is under way.'],
         [6.3, 'The swing is finishing.'],
       ]),
@@ -245,7 +243,7 @@ export const lessons: Lesson[] = [
       read('What happens inside the window', [
         'In one small lab study of swings off a stationary ball, the pelvis reached top turning speed first, then the trunk, then the bat. Landing gives that chain a base to work from.',
         'Your eyes are busy too. In a study of college hitters and machine fastballs, losing sight of the ball soon after release made contact less consistent.',
-        'So landing in control is not only about power. It helps you finish one job before you start the next: see it, decide, then go. That last step is coaching judgement, not a measured rule.',
+        'So landing in control is not only about power. It helps you finish one job before you start the next: see it, decide, then go. That last step is coaching judgment, not a measured rule.',
       ], ['src-hit-sequence', 'src-hit-occlusion'], { diagram: 'sequence-chain' }),
       explain('Teach it back', 'Two swings both end in clean singles. Explain to a teammate how one of them could still be the better swing decision. Use the landing window in your answer.',
         'On the first, the hitter landed, kept the hands back and swung at a strike they could reach. On the second, the hands were already going as the foot came down, and the pitch was off the plate. Both fell for hits, but only the first left time to decide. I would need more swings to know if it is a habit.',

@@ -2,18 +2,20 @@ import { ACADEMY_IDS, type AcademyId, type Lesson, type Library, type Unit } fro
 import { mastery, attempts, type ConceptState } from './mastery.ts'
 import type { Rating } from './placement.ts'
 import type { AppEvent, Position, Profile } from './types.ts'
-import { addDays, weekday } from './week.ts'
+import { addDays, localDate, weekday } from './week.ts'
 
 export type PlanItem = { kind: 'lesson' | 'challenge' | 'review'; id: string; minutes: number; academy: AcademyId }
 export type PlanDay = { date: string; budget: number; goal: string; items: PlanItem[]; why: string; recovery: PlanItem; stretch: PlanItem | null; nextReview: string; repeat: boolean }
-export type Plan = { week_key: string; startsOn: string; createdAt: string; contentVersion: number; theme: AcademyId; days: PlanDay[]; changes: string[]; reason: 'placement' | 'weekly' | 'updated' }
+export type Plan = { week_key: string; startsOn: string; createdAt: string; updatedAt?: string; contentVersion: number; theme: AcademyId; days: PlanDay[]; changes: string[]; reason: 'placement' | 'weekly' | 'updated' }
 
 /** Points. Ties break by academy order, then lesson order. */
 export const WEIGHTS = { dueReview: 40, gap: 30, confidentError: 25, goal: 14, position: 10, novelty: 8, theme: 12, confirm: 6, recentSkip: -18, repeatAcademy: -11, lowEvidence: 5 } as const
 export const POSITION_ACADEMIES: Record<Position, AcademyId[]> = { P: ['pitching'], C: ['pitching', 'iq'], IF: ['infield'], OF: ['outfield'] }
+/** A player who keeps missing should not be sent from one challenge to the next. */
+export const MAX_CHALLENGES = 2
 export const REVIEW_MINUTES = 5, CHALLENGE_MINUTES = 12
 
-export type Input = { library: Library; events: readonly AppEvent[]; ratings: readonly Rating[]; profile: Profile; startsOn: string; week: string; now: string; reason: Plan['reason']; previous?: Plan }
+export type Input = { library: Library; events: readonly AppEvent[]; ratings: readonly Rating[]; profile: Profile; startsOn: string; week: string; now: string; reason: Plan['reason']; previous?: Plan; /** When this week's plan was first made, if this is a rebuild. */ since?: string | null }
 export type Progress = { completed: Set<string>; passed: Set<string>; bypassed: Set<string>; concepts: Map<string, ConceptState> }
 
 export function progress(library: Library, events: readonly AppEvent[]): Progress {
@@ -60,8 +62,8 @@ export function buildPlan(i: Input): Plan {
   }).sort((a, b) => b.s - a.s || academyRank(a.u.academy) - academyRank(b.u.academy))[0]!
 
   const review = (u: Unit): PlanItem => ({ kind: 'review', id: u.id, minutes: REVIEW_MINUTES, academy: u.academy })
-  const first = lessonPick(60); const theme = first?.u.academy ?? reviewPick(now, new Set()).u.academy; const days: PlanDay[] = []; const reviewed = new Set<string>()
-  const kept = new Map((i.previous?.week_key === i.week ? i.previous.days : []).filter(d => d.items.every(x => done(x, i.events, i.previous!.createdAt))).map(d => [d.date, d]))
+  const first = lessonPick(60); const theme = first?.u.academy ?? reviewPick(now, new Set()).u.academy; const days: PlanDay[] = []; let challenges = 0; const reviewed = new Set<string>()
+  const kept = new Map((i.previous?.week_key === i.week ? i.previous.days : []).filter(d => d.items.some(x => done(x, i.events, i.previous!.createdAt))).map(d => [d.date, d]))
   kept.forEach(d => d.items.forEach(x => planned.add(x.id)))
 
   for (let n = 0; n < 7; n++) {
@@ -69,10 +71,10 @@ export function buildPlan(i: Input): Plan {
     const old = kept.get(date); if (old) { days.push(old); continue }
     if (reviewed.size >= library.units.length) reviewed.clear()
     const rv = reviewPick(at, reviewed); const items: PlanItem[] = []; let why = '', goal = '', repeat = false
-    const gate = budget >= CHALLENGE_MINUTES ? library.units.find(u => !p.passed.has(u.id) && !planned.has(u.id) && u.lessons.every(l => p.completed.has(l) || p.bypassed.has(l) || planned.has(l)) && !days.at(-1)?.items.some(x => u.lessons.includes(x.id))) : undefined
+    const gate = budget >= CHALLENGE_MINUTES && challenges < MAX_CHALLENGES ? library.units.find(u => !p.passed.has(u.id) && !planned.has(u.id) && u.lessons.every(l => p.completed.has(l) || p.bypassed.has(l) || planned.has(l)) && !days.at(-1)?.items.some(x => u.lessons.includes(x.id))) : undefined
     const pick = budget >= 8 ? lessonPick(budget, n % 2 === 0 ? theme : undefined) : undefined
     if (gate && (n % 2 === 1 || !pick)) {
-      planned.add(gate.id); items.push({ kind: 'challenge', id: gate.id, minutes: CHALLENGE_MINUTES, academy: gate.academy }); goal = `Show what you know: ${gate.title}`
+      challenges++; planned.add(gate.id); items.push({ kind: 'challenge', id: gate.id, minutes: CHALLENGE_MINUTES, academy: gate.academy }); goal = `Show what you know: ${gate.title}`
       why = `By this day the unit's lessons should be finished or already shown, so new examples will test whether the idea transfers.`
     } else if (pick) {
       planned.add(pick.l.id); usedAcademy.set(pick.u.academy, (usedAcademy.get(pick.u.academy) ?? 0) + 1); items.push({ kind: 'lesson', id: pick.l.id, minutes: pick.l.minutes, academy: pick.u.academy }); goal = pick.l.objective
@@ -83,12 +85,13 @@ export function buildPlan(i: Input): Plan {
       items.push(review(rv.u)); reviewed.add(rv.u.id)
       if (items.length === 1) { goal = `Quick review: ${rv.u.title}`; why = `${budget === 0 ? 'A lighter day. This review is optional. ' : ''}Chosen because ${best(rv.why)}.`; repeat = budget >= 8 }
     }
-    if (left - REVIEW_MINUTES >= 10 && budget >= 30) { const extra = lessonPick(left - REVIEW_MINUTES); if (extra) { planned.add(extra.l.id); usedAcademy.set(extra.u.academy, (usedAcademy.get(extra.u.academy) ?? 0) + 1); items.splice(1, 0, { kind: 'lesson', id: extra.l.id, minutes: extra.l.minutes, academy: extra.u.academy }) } }
+    for (let room = left - REVIEW_MINUTES, lessons = 0; room >= 10 && budget >= 30 && lessons < 2; lessons++) { const extra = lessonPick(room); if (!extra) break; room -= extra.l.minutes; { planned.add(extra.l.id); usedAcademy.set(extra.u.academy, (usedAcademy.get(extra.u.academy) ?? 0) + 1); items.splice(1, 0, { kind: 'lesson', id: extra.l.id, minutes: extra.l.minutes, academy: extra.u.academy }) } }
     const recovery = reviewPick(at, new Set(items.filter(x => x.kind === 'review').map(x => x.id))).u
     const s = lessonPick(60); const stretch: PlanItem | null = s ? { kind: 'lesson', id: s.l.id, minutes: s.l.minutes, academy: s.u.academy } : null
     days.push({ date, budget, goal, items, why, recovery: review(recovery), stretch, nextReview: addDays(date, 1), repeat })
   }
-  return { week_key: i.week, startsOn: i.startsOn, createdAt: i.now, contentVersion: library.version, theme, days, changes: explain(i, theme, nameOf), reason: i.reason }
+  days.forEach((d, n) => { d.nextReview = days.slice(n + 1).find(x => x.items.some(y => y.kind !== 'lesson'))?.date ?? addDays(i.startsOn, 7) })
+  return { week_key: i.week, startsOn: i.startsOn, createdAt: i.since ?? i.now, updatedAt: i.now, contentVersion: library.version, theme, days, changes: explain(i, theme, nameOf), reason: i.reason }
 }
 
 /** Finished means finished after the plan was made. */
@@ -96,13 +99,14 @@ export function done(x: PlanItem, events: readonly AppEvent[], since: string): b
   const type = x.kind === 'lesson' ? 'lesson_completed' : x.kind === 'challenge' ? 'challenge_passed' : 'review_completed'
   return events.some(e => e.type === type && e.subject === x.id && (x.kind !== 'review' || e.occurred_at >= since))
 }
-export type WeekSummary = { attempted: number; missed: number; skipped: string[]; abandoned: string[]; lessons: string[]; understood: string[]; retained: string[]; days: number }
-export function summarise(library: Library, events: readonly AppEvent[], week: string): WeekSummary {
+export type WeekSummary = { attempted: number; missed: number; attemptedTopics: string[]; missedTopics: string[]; skipped: string[]; abandoned: string[]; lessons: string[]; understood: string[]; retained: string[]; days: number }
+export function summarise(library: Library, events: readonly AppEvent[], week: string, timeZone = 'America/Toronto'): WeekSummary {
   const own = events.filter(e => e.week_key === week); const before = mastery(attempts(events.filter(e => e.week_key < week))), after = mastery(attempts(events.filter(e => e.week_key <= week)))
   const names = new Map([...library.concepts.map(c => [c.id, c.name] as const), ...library.lessons.map(l => [l.id, l.title] as const)]); const a = attempts(own)
   const subj = (t: AppEvent['type']) => [...new Set(own.filter(e => e.type === t).map(e => names.get(e.subject) ?? e.subject))]
+  const topics = (l: typeof a) => [...new Set(l.map(x => names.get(x.concept) ?? x.concept))]
   const became = (s: string) => [...after.values()].filter(c => c.status === s && before.get(c.concept)?.status !== s).map(c => names.get(c.concept) ?? c.concept)
-  return { attempted: a.length, missed: a.filter(x => x.credit === 0).length, skipped: subj('lesson_skipped'), abandoned: subj('lesson_abandoned'), lessons: subj('lesson_completed'), understood: became('demonstrated'), retained: became('retained'), days: new Set(own.map(e => e.occurred_at.slice(0, 10))).size }
+  return { attempted: a.length, missed: a.filter(x => x.credit === 0).length, skipped: subj('lesson_skipped'), abandoned: subj('lesson_abandoned'), lessons: subj('lesson_completed'), understood: became('demonstrated'), retained: became('retained'), days: new Set(own.map(e => localDate(new Date(e.occurred_at), timeZone))).size, attemptedTopics: topics(a), missedTopics: topics(a.filter(x => x.credit === 0)) }
 }
 function explain(i: Input, theme: AcademyId, names: Map<AcademyId, string>): string[] {
   const out = [`This week's theme is ${names.get(theme)}.`]; if (!i.previous || i.previous.week_key === i.week) return out

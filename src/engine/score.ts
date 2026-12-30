@@ -7,7 +7,7 @@ const bucket = (mean: number): Credit => (mean >= 0.999 ? 1 : mean >= 0.5 ? 0.5 
 
 /**
  * Deterministic rubric scoring. No free text is ever scored.
- * order: exact = 1, one neighbouring swap away = 0.5. reasoning and branch: every part best = 1, average of at least half = 0.5.
+ * order: exact = 1, one neighboring swap away = 0.5. reasoning and branch: every part best = 1, average of at least half = 0.5.
  */
 export function score(ex: Exercise, r: Response): Scored {
   if (r.kind === 'unknown') return { credit: 0, feedback: [] }

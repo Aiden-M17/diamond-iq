@@ -128,7 +128,6 @@ export const lessons: Lesson[] = [
         'You cannot see a phase start with a label on it. You find it with events: top of leg lift, moving forward, front foot down and ball out.',
       ], ['src-pit-guide', 'src-pit-chain'], { diagram: 'sequence-chain' }),
       watch('One pitch from the stands', 'clip-pit-rhp-high', 'Watch once at full speed. Count the four events quietly as they happen: up, go, down, out. Then step through and check.', [
-        [2.85, 'Up. The knee is near its top.'],
         [3.27, 'Go. The body is moving down the mound.'],
         [3.45, 'Down. The front foot is on the ground, and the stride ends.'],
         [3.69, 'Out. The ball is in flight.'],
@@ -203,7 +202,6 @@ export const lessons: Lesson[] = [
       watch('Full speed from the side', 'clip-pit-lhp-live', 'Watch once without pausing. Say "down" when the front foot lands. Is the ball gone yet when you say it? Then step through.', [
         [2.65, 'The leg lift is at its top.'],
         [2.98, 'The body is moving forward.'],
-        [3.18, 'The front foot is down. The ball is still in the hand.'],
         [3.4, 'The ball has left the hand.'],
       ]),
       ask(frame({ id: 'pit-u1-l2-e1-live-landing', concept: 'pit-foot-contact', tier: 3, clip: 'clip-pit-lhp-live',
@@ -328,7 +326,7 @@ export const lessons: Lesson[] = [
         explanation: 'About one degree at release can move a pitch that far. The camera may miss the difference, so luck is not shown. More pitches with targets would tell you more than staring at two.' },
       [
         ['The two deliveries were identical in every way', 0, 'They looked identical on this camera. That is a weaker statement.'],
-        ['The second pitch was thrown badly', 0, 'That is a judgement. Start with the target and the result.'],
+        ['The second pitch was thrown badly', 0, 'That is a judgment. Start with the target and the result.'],
         ['No visible difference, but one ball missed', 1, 'Yes. It reports both facts and keeps the camera in the sentence.'],
       ],
       [

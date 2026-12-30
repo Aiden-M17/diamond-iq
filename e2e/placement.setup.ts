@@ -14,7 +14,7 @@ test('a new player finishes the whole 80-question assessment through the screen'
     if (n === 5) { // stop, close the page and come back
       await expect(main.getByText(/^5 of 80 answered|5/).first()).toBeVisible(); await page.waitForTimeout(200); await page.reload(); await expect(page.getByText('5 of 80 questions answered')).toBeVisible(); await page.getByRole('button', { name: 'Resume at question 6' }).click(); await expect(main.locator('.prompt').first()).toHaveText(before)
     }
-    const skip = main.getByRole('button', { name: 'Skip for now' }); if ((n === 3 || n === 20) && skipped < 2 && (await skip.count()) && (n === 3 ? skipped === 0 : true)) { skipped++; await skip.click() } else if (n % 9 === 8) { await main.getByRole('button', { name: "I don't know" }).click(); n++ } else { await reply(page, n); n++ }
+    const skip = main.getByRole('button', { name: 'Skip for now' }); if ((n === 3 || n === 20) && skipped < 2 && (await skip.count()) && (n === 3 ? skipped === 0 : true)) { skipped++; await skip.click() } else if (n % 9 === 8) { await page.waitForTimeout(360); await main.getByRole('button', { name: "I don't know" }).click(); n++ } else { await reply(page, n); n++ }
     if (n < 80) await expect(main.locator('.small.num b')).toHaveText(String(n))
   }
   expect(n).toBe(80); expect(skipped).toBe(2); expect(breaks).toBeGreaterThanOrEqual(9)

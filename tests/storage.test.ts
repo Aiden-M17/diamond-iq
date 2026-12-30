@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { mergeValue } from '../src/storage/cloud.ts'
+import { mergeValue } from '../src/storage/merge.ts'
 import { derive, Store } from '../src/storage/store.ts'
+import { done } from '../src/engine/planner.ts'
 import type { Profile } from '../src/engine/types.ts'
 
 const profile: Profile = { alias: 'Ace', positions: ['P'], bats: 'left', throws: 'left', experience: 'some', goals: ['pitching'], minutes: [15, 15, 15, 15, 15, 15, 15] }
@@ -24,4 +25,11 @@ describe('merging two devices', () => {
   const w = (value: unknown, updatedAt: string) => ({ value, updatedAt })
   it('joins bookmarks and notes, and lets the later single value win', () => { expect(mergeValue('bookmarks', w(['a', 'b'], '2'), w(['b', 'c'], '1')).value).toEqual(['b', 'c', 'a']); expect((mergeValue('takeaways', w([{ id: '1', at: '1' }], '1'), w([{ id: '2', at: '0' }], '2')).value as { id: string }[]).map(x => x.id)).toEqual(['2', '1']); expect(mergeValue('profile', w('mine', '1'), w('theirs', '2')).value).toBe('theirs') })
   it('never replaces a further-along assessment with a shorter one', () => { const s = (k: number) => ({ id: 'a', entries: Array.from({ length: k }, () => ({ state: 'answered' })) }); expect((mergeValue('assessment', w(s(5), '9'), w(s(40), '1')).value as { entries: unknown[] }).entries).toHaveLength(40) })
+})
+describe('found in the audit', () => {
+  it('keeps a change made while the other device\'s value was on its way', async () => { const s = await made(); s.set('bookmarks', ['a']); s.set('bookmarks', ['a', 'new']); expect(s.mergeRemote('bookmarks', { value: ['b'], updatedAt: '2020-01-01T00:00:00.000Z' }).value).toEqual(['b', 'a', 'new']); await s.settled(); await s.reload(); expect(s.state.values.bookmarks).toEqual(['b', 'a', 'new']) })
+  it('shows the newest plan after the plan hour or clock moves', async () => { const s = await made('2027-01-02T14:00:00Z'); s.set('profile', profile); place(s); const p = s.ensurePlan()!; s.set('settings', { ...s.settings, hour: 10 }); expect(s.weekNow()).toBe('2026-12-26'); expect(derive(s.state, s.week, s.now()).plan).toEqual(p) })
+  it('keeps finished work when the plan is rebuilt', async () => { const s = await made(); s.set('profile', { ...profile, minutes: [5, 5, 5, 5, 5, 5, 5] }); place(s); const p = s.ensurePlan()!; const first = p.days[0]!.items[0]!; s.now = () => new Date('2026-12-30T16:00:00Z'); s.record({ type: 'review_completed', subject: first.id, payload: { credits: 3, count: 3 } }); for (let i = 0; i < 2; i++) { const q = s.ensurePlan(true)!; expect(q.createdAt).toBe(p.createdAt); expect(q.days[0]).toEqual(p.days[0]); expect(done(first, s.state.events, q.createdAt)).toBe(true) } })
+  it('rejects backups whose inner parts would break a page', async () => { const s = await made(); s.set('profile', profile); place(s); s.ensurePlan(); const good = JSON.parse(JSON.stringify(s.backup())); for (const values of [{ assessment: { id: 'x', seed: 1, entries: [{}], order: ['hitting'] } }, { plans: { [s.weekNow()]: { ...good.values.plans[s.weekNow()], days: [1, 2, 3, 4, 5, 6, 7] } } }, { drafts: { a: {} } }, { history: [{ at: '2026-01-01', overall: 5, ratings: [] }] }]) { const t = await made(); expect((await t.restore({ ...good, values })).ok).toBe(false) } const t = await made(); expect((await t.restore(good)).ok).toBe(true) })
+  it('joins lists from a backup instead of dropping them', async () => { const s = await made(); s.set('bookmarks', ['a']); const file = JSON.parse(JSON.stringify(s.backup())); const t = await made(); t.set('bookmarks', ['b']); await t.restore(file); expect(t.state.values.bookmarks).toEqual(['a', 'b']) })
 })

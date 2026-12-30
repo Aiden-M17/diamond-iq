@@ -11,7 +11,7 @@ const base = ({ sources = [], clip, diagram, limitation, ...c }: Common) => ({ .
 
 export const choice = (format: Format, c: Common, options: Opt[]): Exercise => ({ ...base(c), kind: 'choice', format, options: opts(options) })
 /** Steps are written in the correct order. The app shuffles them. */
-export const order = (c: Common, steps: string[]): Exercise => ({ ...base(c), kind: 'order', steps: steps.map((text, i) => ({ id: `step-${i + 1}`, text })), partial: 'Half credit when one swap of two neighbouring steps would give the correct order.' })
+export const order = (c: Common, steps: string[]): Exercise => ({ ...base(c), kind: 'order', steps: steps.map((text, i) => ({ id: `step-${i + 1}`, text })), partial: 'Half credit when one swap of two neighboring steps would give the correct order.' })
 export const reasoning = (c: Common, observation: Opt[], reason: Opt[], limit: Opt[]): Exercise => ({ ...base(c), kind: 'reasoning', observation: opts(observation), reason: opts(reason), limit: opts(limit) })
 /** choices are the non-drag alternative to scrubbing. Times are in original-file seconds. */
 export const frame = (c: Common & { clip: string }, target: number, tolerance: number, partialTolerance: number, choices: [t: number, label: string][]): Exercise => ({ ...base(c), kind: 'frame', target, tolerance, partialTolerance, choices: choices.map(([t, label], i) => ({ id: ids[i]!, t, label })) })

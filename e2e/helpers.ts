@@ -14,7 +14,7 @@ export function watch(page: Page) { const bad: string[] = []; page.on('pageerror
 /** Answers whatever question is on screen, then submits. `n` varies the choices. */
 export async function reply(page: Page, n: number) {
   const main = page.locator('main'); const use = main.getByRole('button', { name: 'Use this frame' }); if (await use.count()) { await use.click() }
-  for (let guard = 0; guard < 8; guard++) { const open = main.locator('fieldset.opts:not(:has(input:checked)):visible'); if (!(await open.count())) break; const opts = open.first().locator('label'); await opts.nth(n % (await opts.count())).click() }
-  await main.getByRole('button', { name: ['Unsure', 'Fairly sure', 'Confident'][n % 3]!, exact: true }).click()
+  for (let guard = 0; guard < 8; guard++) { const branch = main.locator('button.opt'); if (await branch.count()) { await branch.nth(n % (await branch.count())).click(); continue } const open = main.locator('fieldset.opts:not(:has(input:checked)):visible'); if (!(await open.count())) break; const opts = open.first().locator('label'); await opts.nth(n % (await opts.count())).click() }
+  await page.waitForTimeout(360); await main.getByRole('button', { name: ['Unsure', 'Fairly sure', 'Confident'][n % 3]!, exact: true }).click()
 }
 export async function noOverflow(page: Page) { expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0) }

@@ -9,7 +9,7 @@ export const sources: Source[] = [
     checked: '2026-12-30',
     paraphrase: 'Supports properly designed and supervised strength training for young people. It stresses qualified adult supervision, learning technique with light loads, small gradual increases, dynamic warm-ups and nonconsecutive training days, and notes that gains fade when training stops.',
     confidence: 'high',
-    limitations: 'Published in 2009. General guidance, not a personal programme. We read the main text but not the final pages of the PDF.',
+    limitations: 'Published in 2009. General guidance, not a personal program. We read the main text but not the final pages of the PDF.',
   },
   {
     id: 'src-ath-long-term',
@@ -50,5 +50,15 @@ export const sources: Source[] = [
     paraphrase: 'Forty-nine high school players were randomly placed in two groups for 12 weeks. Both did strength work and bat swings. One group added medicine ball exercises and improved more on several rotation measures, including bat-end velocity.',
     confidence: 'moderate',
     limitations: 'We read the abstract, not the full paper. The added work also meant more total training, and the outcomes were laboratory measures, not game results.',
+  },
+  {
+    id: 'src-ath-hand-timing',
+    title: 'Comparison between hand and electronic timing of 40-yd dash performance in college football players',
+    publisher: 'Journal of Strength and Conditioning Research (PubMed abstract)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/20072055/',
+    checked: '2026-12-30',
+    paraphrase: 'Fifty-nine college football players ran a 40-yard dash timed by hand and electronically. Hand times were faster by about 0.3 seconds on average.',
+    confidence: 'moderate',
+    limitations: 'We read the abstract through a page reader, not the full paper. The gap for a 60-yard run, other timers and other devices may differ, so we do not use it as a correction.',
   },
 ]

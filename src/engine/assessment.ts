@@ -32,7 +32,7 @@ function choose(s: AssessmentSession, bank: readonly BankItem[], domain: Academy
   mine.forEach(e => covered.set(e.exercise.concept, (covered.get(e.exercise.concept) ?? 0) + 1))
   const hasClip = mine.some(e => e.clip); const jitter = rng(hash(`${s.seed}:${domain}:${mine.length}`))
   const rank = (b: BankItem) => [
-    Math.abs(b.exercise.tier - tier), s.recent.includes(b.exercise.id) ? 1 : 0, mine.length === 0 && !b.anchor ? 1 : 0,
+    s.recent.includes(b.exercise.id) ? 1 : 0, Math.abs(b.exercise.tier - tier), mine.length === 0 && !b.anchor ? 1 : 0,
     covered.get(b.exercise.concept) ?? 0, !hasClip && b.exercise.media?.clip ? 0 : 1,
   ]
   return bank.filter(b => b.academy === domain && b.exercise.status === 'verified' && !exclude.has(b.exercise.id) && (!only || only.has(b.exercise.id)))

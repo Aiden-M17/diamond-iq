@@ -2,7 +2,7 @@ import { ask, branch, choice, compare, explain, frame, lesson, order, read, reas
 import type { Lesson, Unit } from '../schema.ts'
 
 const LEAD = 'src-run-lead', READ = 'src-run-reading', RE = 'src-run-expectancy', BALK = 'src-run-balk', DIRT = 'src-run-dirt', PROGRAM = 'src-run-program'
-const JUDGEMENT = 'This is coaching judgement, not a measured rule. Your coach may teach a different detail.'
+const JUDGMENT = 'This is coaching judgment, not a measured rule. Your coach may teach a different detail.'
 const MLB = 'These are MLB averages for 2021 to 2024. Your league, the next hitters, the score and the inning can change the choice.'
 
 export const unit: Unit = {
@@ -39,7 +39,7 @@ export const unit: Unit = {
         ['Run home on contact, since the ball is so deep', 0, 'You must touch third again after a catch, so leaving early throws the run away.', null]]]]),
   ],
   review: [
-    order({ id: 'run-u1-r1-tag-order', concept: 'run-turns-tags', tier: 2, prompt: 'You are on second when a deep fly ball is hit to right field. You decide to tag up. Put your steps in order.', sources: [PROGRAM], explanation: 'Go back early enough to be still and ready. The catch is your signal, and the coach helps once you are running.', limitation: JUDGEMENT }, [
+    order({ id: 'run-u1-r1-tag-order', concept: 'run-turns-tags', tier: 2, prompt: 'You are on second when a deep fly ball is hit to right field. You decide to tag up. Put your steps in order.', sources: [PROGRAM], explanation: 'Go back early enough to be still and ready. The catch is your signal, and the coach helps once you are running.', limitation: JUDGMENT }, [
       'Read that the ball is deep', 'Return to second base', 'Set one foot on the base and watch the ball', 'Push off once it is caught', 'Look to the third-base coach for a slide or stop sign']),
     choice('myth', { id: 'run-u1-r2-bigger-is-better', concept: 'run-primary-secondary', tier: 2, diagram: 'lead-distance', prompt: '"The bigger your primary lead, the better a runner you are." Which reply is best?', sources: [LEAD], explanation: 'A longer lead shortens the run to second. It has value only if you can still return and get a good start.' }, [
       ['True, because every extra step makes the next base closer', 0, 'It does make the base closer, but it also makes the way back longer.'],
@@ -47,7 +47,7 @@ export const unit: Unit = {
       ['False, because the size of a lead has no effect on a steal', 0, 'A longer lead does shorten the run. It is one of several parts.']]),
     frame({ id: 'run-u1-r3-ball-gone', concept: 'run-pitcher-read', tier: 3, clip: 'clip-pit-lhp-live', prompt: 'Imagine you are on first. Find the moment when the pitch is out of the pitcher\'s hand, so this pitcher can no longer throw to your base.', explanation: 'The front foot is down near 3.18, the arm comes forward and the ball has left the hand by about 3.40.', limitation: 'The clip does not show a runner. The catcher could still throw to first after catching the pitch.' }, 3.4, 0.15, 0.3, [
       [3.4, 'Ball has left the hand'], [2.65, 'Top of leg lift'], [1.7, 'Early in the clip, before the top of the lift'], [2.98, 'Body moving forward']]),
-    choice('scenario', { id: 'run-u1-r4-two-out-gap', concept: 'run-turns-tags', tier: 2, prompt: 'You are on first with two outs. The hitter drives a ball into the gap. How should you run?', explanation: 'With two outs a catch ends the inning, so there is nothing to save by waiting. Run at once and let the coach see the ball for you.', limitation: JUDGEMENT }, [
+    choice('scenario', { id: 'run-u1-r4-two-out-gap', concept: 'run-turns-tags', tier: 2, prompt: 'You are on first with two outs. The hitter drives a ball into the gap. How should you run?', explanation: 'With two outs a catch ends the inning, so there is nothing to save by waiting. Run at once and let the coach see the ball for you.', limitation: JUDGMENT }, [
       ['Go halfway and stop until you see the ball land', 0, 'That fits fewer than two outs. With two outs it only costs you bases.'],
       ['Tag up at first, in case the ball is caught', 0, 'A catch would be the third out. Tagging gains you nothing.'],
       ['Run hard but turn to watch the ball the whole way', 0.5, 'Going on contact is right. Watching behind you slows you, and the third-base coach can guide you.'],
@@ -80,7 +80,7 @@ export const lessons: Lesson[] = [
       ask(
         frame({ id: 'run-u1-l1-e1-return-complete', concept: 'run-primary-secondary', tier: 2, clip: 'clip-run-return', prompt: 'A lead is a trip out and a trip back. Find the moment when this trip is nearly finished.', explanation: 'The runner moves back from about 7851 to 7856 and is close to the base near the end of the clip.', limitation: 'The pitch came before this view, so you see only the way back.' }, 7856, 0.25, 0.6, [
           [7852.2, 'Moving back'], [7856, 'Close to the base'], [7848.2, 'Well off first'], [7854.2, 'Still on the way back']]),
-        choice('scenario', { id: 'run-u1-l1-e1r-eyes-on-ball', concept: 'run-primary-secondary', tier: 2, prompt: 'You took a secondary lead and the hitter did not swing. The catcher is holding the ball and looks relaxed. What should you do on the way back to first?', sources: [DIRT], explanation: 'The play is still alive while the catcher or first baseman could use the ball. Know where it is until you are back.', limitation: JUDGEMENT }, [
+        choice('scenario', { id: 'run-u1-l1-e1r-eyes-on-ball', concept: 'run-primary-secondary', tier: 2, prompt: 'You took a secondary lead and the hitter did not swing. The catcher is holding the ball and looks relaxed. What should you do on the way back to first?', sources: [DIRT], explanation: 'The play is still alive while the catcher or first baseman could use the ball. Know where it is until you are back.', limitation: JUDGMENT }, [
           ['Turn away and walk, since the pitch is over', 0, 'The pitch is over but the play is not. A quick throw could catch you off the base.'],
           ['Stand still so the catcher does not notice you', 0, 'You are in open view and standing still leaves you far from the base.'],
           ['Return promptly and keep your eyes on the ball', 1, 'Yes. You are safe only when you are back or the ball cannot hurt you.']])),
@@ -91,12 +91,12 @@ export const lessons: Lesson[] = [
       ], [DIRT, LEAD]),
       compare('Go back or go on', { clip: 'clip-run-return' }, { clip: 'clip-run-advance' }, 'On the left the runner goes back. On the right the runner keeps going on a ground ball. What did the ball do that changed the right choice?', 'Neither clip shows the full lead before the pitch, and the cameras differ. You cannot use these clips to say which runner had the longer or better lead.'),
       ask(
-        choice('scenario', { id: 'run-u1-l1-e2-find-your-number', concept: 'run-primary-secondary', tier: 3, diagram: 'lead-distance', prompt: 'You want to know how big your primary lead can be against an average pickoff move. What is the best way to find out?', sources: [LEAD], explanation: 'Your limit depends on your own start, return and reading. Practice against live moves tests all three.', limitation: JUDGEMENT }, [
+        choice('scenario', { id: 'run-u1-l1-e2-find-your-number', concept: 'run-primary-secondary', tier: 3, diagram: 'lead-distance', prompt: 'You want to know how big your primary lead can be against an average pickoff move. What is the best way to find out?', sources: [LEAD], explanation: 'Your limit depends on your own start, return and reading. Practice against live moves tests all three.', limitation: JUDGMENT }, [
           ['Use the average MLB lead, because those players are the best', 0, 'They have different speed, strength and experience. Their number is not made for you.'],
           ['Add half a step at a time against live throws in practice', 1, 'Yes. You learn where your own return begins to fail.'],
           ['Take the biggest lead you can in the first inning and see', 0, 'An out in a game is an expensive way to learn.'],
           ['Copy a teammate who runs the same time to first', 0.5, 'It is a sensible starting guess, but reaction and return can differ between equal runners.']]),
-        choice('scenario', { id: 'run-u1-l1-e2r-not-held-on', concept: 'run-primary-secondary', tier: 3, prompt: 'Your team is batting. You are on first and the first baseman is playing well behind you, not on the base. What does that change?', sources: [LEAD, READ], explanation: 'A pickoff now needs the first baseman to run to the base. You can usually take more ground, but the fielder could sneak in behind you.', limitation: JUDGEMENT }, [
+        choice('scenario', { id: 'run-u1-l1-e2r-not-held-on', concept: 'run-primary-secondary', tier: 3, prompt: 'Your team is batting. You are on first and the first baseman is playing well behind you, not on the base. What does that change?', sources: [LEAD, READ], explanation: 'A pickoff now needs the first baseman to run to the base. You can usually take more ground, but the fielder could sneak in behind you.', limitation: JUDGMENT }, [
           ['Nothing, because a lead should be the same length every time', 0, 'A lead is a response to the situation. This one gives you more room.'],
           ['You can walk to second, as nobody can throw to first', 0, 'The first baseman can still run in for a throw, and the pitcher can throw to second.'],
           ['You can stop watching the pitcher and just watch the hitter', 0, 'The pitcher still has the ball and starts everything.'],
@@ -112,7 +112,7 @@ export const lessons: Lesson[] = [
             ['Stay close to second, because of what just happened', 0, 'That danger has passed. You would give up ground you may need on a hit.', null],
             ['Run toward third until the ball is hit or caught', 0.5, 'Gaining ground is right, but running without control makes it hard to return on a take.', null],
             ['Shuffle toward third under control, ready to stop', 1, 'Yes. You gain ground and can still go back on a take.', null]]]]),
-        order({ id: 'run-u1-l1-e3r-lead-sequence', concept: 'run-primary-secondary', tier: 3, prompt: 'Put a full lead at first base in order, starting while you are standing on the base.', sources: [PROGRAM, DIRT], explanation: 'Get your information while you are safe. Take ground in two parts, then make a choice when the ball reaches the hitter.', limitation: JUDGEMENT }, [
+        order({ id: 'run-u1-l1-e3r-lead-sequence', concept: 'run-primary-secondary', tier: 3, prompt: 'Put a full lead at first base in order, starting while you are standing on the base.', sources: [PROGRAM, DIRT], explanation: 'Get your information while you are safe. Take ground in two parts, then make a choice when the ball reaches the hitter.', limitation: JUDGMENT }, [
           'Get the sign and check where the ball is', 'Move out to your primary lead, facing the pitcher', 'Hold your balance and watch for the first move', 'Shuffle once the pitcher commits home', 'Go or return after reading the ball at the plate'])),
     ],
     takeaway: 'A good lead lets you go or get back. Add ground when the pitcher commits home.',
@@ -151,7 +151,7 @@ export const lessons: Lesson[] = [
           ['Trust it as a pitch, but react if a throw comes', 1, 'Yes. Use good evidence and stay ready for the exception.'],
           ['Walk toward second, since any throw would be a balk', 0, 'You would be betting on a call. If it is not called, you are out.'],
           ['Look at the eyes instead, because the feet can be faked', 0, 'It is the other way round. Eyes are free to move, while the foot has a rule.']]),
-        choice('scenario', { id: 'run-u1-l2-e2r-long-hold', concept: 'run-pitcher-read', tier: 3, prompt: 'You are on first. The pitcher comes set and holds the ball much longer than before. You feel your weight starting to creep toward second. What is best?', sources: [READ], explanation: 'A long hold is meant to upset your timing. Get your balance back before you think about running.', limitation: JUDGEMENT }, [
+        choice('scenario', { id: 'run-u1-l2-e2r-long-hold', concept: 'run-pitcher-read', tier: 3, prompt: 'You are on first. The pitcher comes set and holds the ball much longer than before. You feel your weight starting to creep toward second. What is best?', sources: [READ], explanation: 'A long hold is meant to upset your timing. Get your balance back before you think about running.', limitation: JUDGMENT }, [
           ['Go now, because the pitcher has to throw soon', 0, 'Soon is a guess, and you do not know where the throw will go.'],
           ['Stare at the pitcher\'s eyes until they move', 0, 'Eye movement does not tell you where the ball will go.'],
           ['Go straight back to the base and stay there', 0.5, 'Safe, and sometimes wise. But you may be able to keep a useful lead by resetting.'],
@@ -162,7 +162,7 @@ export const lessons: Lesson[] = [
           [['The pitcher usually throws home', 0.5, 'True, 8 of 12 times. But it does not use the breath, which is the cue being tested.'], ['After a breath, 7 of 8 went home', 1, 'Yes. Compared with 1 of 4, that is a clear difference in this chart.'], ['After a breath, every move went home', 0, 'One of the eight did not. That one could be the pickoff that gets you out.']],
           [['The breath may be part of the routine for a pitch', 1, 'Yes. That is a reasonable explanation that you can keep testing.'], ['The breath makes the pitcher throw home', 0, 'It goes along with a pitch. Nothing shows that it causes one.'], ['The pitcher is tired', 0, 'You cannot tell that from this chart.']],
           [['The chart did not record the runner\'s name', 0, 'The name is not needed to test this cue.'], ['The count of pitches is too large to be useful', 0, 'The problem is the opposite. There are only 12 moves.'], ['Only four moves had no breath, so the pattern could change', 1, 'Yes. A few more moves could shift those numbers a lot.']]),
-        order({ id: 'run-u1-l2-e3r-scout-plan', concept: 'run-pitcher-read', tier: 4, prompt: 'You will face an unfamiliar pitcher. Put this plan in the most useful order.', sources: [READ], explanation: 'Collect before you conclude. Check the cue against new moves, then test it from a safe lead before you risk an out on it.', limitation: JUDGEMENT }, [
+        order({ id: 'run-u1-l2-e3r-scout-plan', concept: 'run-pitcher-read', tier: 4, prompt: 'You will face an unfamiliar pitcher. Put this plan in the most useful order.', sources: [READ], explanation: 'Collect before you conclude. Check the cue against new moves, then test it from a safe lead before you risk an out on it.', limitation: JUDGMENT }, [
           'Watch from the dugout and note moves home and to first', 'Pick one body cue that seems to separate them', 'Check that cue against the next few moves', 'Use it from a lead you can return from', 'Decide whether it is good enough for a steal'])),
     ],
     takeaway: 'Trust feet and body weight more than eyes, count your evidence and keep a way back.',
@@ -180,7 +180,7 @@ export const lessons: Lesson[] = [
         'Safe adds 0.24. Out costs 0.63. So on average the out costs over two and a half times as much as the base gains.',
       ], [RE]),
       watch('Running on a ground ball', 'clip-run-advance', 'Watch at normal speed. Follow the runner who started at first. Notice when the fielder has the ball and where the runner is.', [
-        [4892.06, 'The runner is already between the bases.'], [4892.9, 'The infielder has the ball.'], [4893.4, 'The runner passes close to the fielder.'], [4895.3, 'The play is at first, where the batter-runner is reaching the base area.']]),
+        [4892.06, 'The runner is already between the bases.'], [4893.4, 'The runner passes close to the fielder.'], [4895.3, 'The play is at first, where the batter-runner is reaching the base area.']]),
       ask(
         frame({ id: 'run-u1-l3-e1-fielder-has-it', concept: 'run-risk', tier: 3, clip: 'clip-run-advance', prompt: 'The runner\'s risk changes when a fielder has the ball and can choose a base. Find the moment when that begins.', explanation: 'The infielder has the ball near 4892.90. The runner is already between the bases by then.', limitation: 'The clip does not show the calls, or how large the lead was.' }, 4892.9, 0.2, 0.4, [
           [4892.9, 'Ball fielded'], [4893.4, 'Runner passes the fielder'], [4892.06, 'Runner between the bases'], [4895.3, 'Play at first']]),
@@ -205,7 +205,7 @@ export const lessons: Lesson[] = [
           ['Six, because most steals are worth almost nothing', 0, 'Each adds 0.24 here. Six would gain 1.44, far more than you need.']])),
       explain('Teach it back', 'Explain to a teammate why "I was probably going to make it" is not always a good enough reason to try for the next base.', 'Probably could mean 55 percent. With nobody out, being thrown out going to second costs more than twice what the extra base gains. On MLB averages you would need to be safe about 72 percent of the time to break even. The score, the outs and who bats next can move that number. So I ask how sure I am and what the out would cost.', ['Compares the gain with the cost', 'Says that better than half may not be enough', 'Names something that could change the answer']),
       ask(
-        branch({ id: 'run-u1-l3-e3-shallow-fly', concept: 'run-turns-tags', tier: 4, prompt: 'New play. You are on first with one out in a tie game. The hitter lifts a soft fly ball into shallow right. The right fielder is charging and may or may not catch it.', sources: [PROGRAM], explanation: 'You prepared for both results and then ran as soon as the ball gave you the answer.', limitation: JUDGEMENT }, [
+        branch({ id: 'run-u1-l3-e3-shallow-fly', concept: 'run-turns-tags', tier: 4, prompt: 'New play. You are on first with one out in a tie game. The hitter lifts a soft fly ball into shallow right. The right fielder is charging and may or may not catch it.', sources: [PROGRAM], explanation: 'You prepared for both results and then ran as soon as the ball gave you the answer.', limitation: JUDGMENT }, [
           ['air', 'The ball is still in the air. Where should you be?', [
             ['On first, ready to tag', 0.5, 'You are safe on a catch, but a shallow catch gives no chance to advance. If it drops, you may be forced out at second.', 'drop'],
             ['Partway to second, able to return', 1, 'Yes. You can get back on a catch and still reach second if it drops.', 'drop'],

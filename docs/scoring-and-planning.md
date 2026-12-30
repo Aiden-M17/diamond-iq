@@ -33,7 +33,7 @@ Every possible lesson and review is scored with the points below. Nothing is ran
 | Skipped in the last three days | −18 |
 | Review pool already used this week | −60 |
 
-Ties go to the earlier academy in the standard order, then the earlier lesson. A lesson must fit the day's time and its earlier lessons must be finished, already known or planned earlier in the week. The top subject becomes the theme. When there are no new lessons, days are labelled as review and use different questions.
+Ties go to the earlier academy in the standard order, then the earlier lesson. A lesson must fit the day's time and its earlier lessons must be finished, already known or planned earlier in the week. The top subject becomes the theme. When there are no new lessons, days are labeled as review and use different questions.
 Skipping and leaving a lesson unfinished change the schedule and never a rating. Video that will not play is recorded as neither.
 
 ## XP and streaks

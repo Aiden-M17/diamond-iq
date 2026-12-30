@@ -38,4 +38,10 @@ export const sources: Source[] = [
     paraphrase: "Covers being on both feet as the pitch reaches the hitting zone, the drop step, getting behind the ball, feeling for the wall on deep balls, and matching ground-ball technique to the runners.",
     confidence: "low", limitations: "No author is named and no evidence is cited. Used only to support common coaching practice.",
   },
+  {
+    id: 'src-out-line-drift', title: 'The Physics of a Foul Down the Line', publisher: 'The Hardball Times (FanGraphs)',
+    url: 'https://tht.fangraphs.com/tht-live/the-physics-of-a-foul-down-the-line', checked: '2026-12-30',
+    paraphrase: 'A physics professor explains that balls hit down either line usually carry sidespin that makes them drift toward foul territory. Opposite-field balls tend to curve more than pulled ones.',
+    confidence: 'moderate', limitations: 'An explanatory article from 2014, not a measured study of youth fly balls. Wind and unusual contact can change the path. Read through a page reader that may use a stored copy.',
+  },
 ]

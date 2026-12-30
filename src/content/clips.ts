@@ -112,7 +112,7 @@ export const clips: Clip[] = [
   game({
     id: 'clip-run-return', title: 'Runner returning to first after a pitch', start: 7847.4, end: 7856.6, alternative: 'clip-run-advance',
     camera: 'Wide camera high behind home. The runner is in blue between first and second.', observed: 'After a pitch, the runner starts well off first and moves back toward the base from about 7851 to 7856. The first baseman, second baseman and pitcher are all in view.',
-    cannotShow: 'The exact lead distance, and the pitch that came before this camera view.', textAlternative: 'Between pitches a runner who was well off first base walks back toward it while the defence resets.',
+    cannotShow: 'The exact lead distance, and the pitch that came before this camera view.', textAlternative: 'Between pitches a runner who was well off first base walks back toward it while the defense resets.',
     marks: [{ t: 7848.2, label: 'Runner well off first' }, { t: 7852.2, label: 'Moving back' }, { t: 7856, label: 'Close to the base' }],
   }),
   game({

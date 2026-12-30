@@ -1,0 +1,40 @@
+# How ratings and plans are worked out
+
+## Knowledge rating
+Each question earns 0, 0.5 or 1. For `n` questions with `e` credits, the estimate is `99 × (e + 1) ÷ (n + 2)`, rounded. The result is then limited by the hardest level shown by two different full-credit questions at that level or above: 35, 55, 72, 88 or 99 for tiers 1 to 5. With no credits, the rating is 0. The overall number is the plain average of ten subjects.
+
+The latest full or quarterly assessment counts, plus later answers in monthly checks, reviews and challenges. Only the first answer to a question counts. Practice inside a lesson, XP, streaks, confidence, goals and profile details do not. Fewer than eight answers in a subject is shown as low evidence. This method is simple and provisional. It has not been validated as a test score.
+
+## Mastery
+An idea is *demonstrated* after full credit on two different new questions at tier 2 or above, neither marked unsure. It is *retained* after full credit on another new question at least 24 hours later. Two new misses in a row return it to learning. A confident miss asks for a contrasting example. An unsure correct answer asks for a fresh check.
+
+Reviews come back after 1, 3, 7, 14 and 30 days. Full credit lengthens the gap, half credit keeps it and a miss starts it again. Several answers in one sitting count once.
+
+A challenge has five questions and passes at four credits, but only when at least four of the questions have not been seen in the last seven days.
+
+## Weekly plan
+One plan exists for each week, which starts Saturday at 08:00 in America/Toronto unless the player changes it. The week key is the date of that Saturday. A phone that is closed cannot run anything, so the plan is made the next time the app opens, returns to the front or syncs. Two devices that both make a plan keep the newer one, and finished days stay.
+
+Every possible lesson and review is scored with the points below. Nothing is random.
+
+| Reason | Points |
+| --- | --- |
+| An idea is due for review | 40 |
+| Gap below 99 in that subject | up to 30 |
+| Confident on a missed question | 25 |
+| Chosen as a goal | 14 |
+| Fits this week's theme | 12 |
+| Fits a chosen position | 10 |
+| Two or more misses in a row on an idea (reviews) | 10 |
+| New lesson | 8 |
+| Unsure but correct, needs a fresh check | 6 |
+| Low evidence | 5 |
+| Subject already used this week, each time | −11 |
+| Skipped in the last three days | −18 |
+| Review pool already used this week | −60 |
+
+Ties go to the earlier academy in the standard order, then the earlier lesson. A lesson must fit the day's time and its earlier lessons must be finished, already known or planned earlier in the week. The top subject becomes the theme. When there are no new lessons, days are labelled as review and use different questions.
+Skipping and leaving a lesson unfinished change the schedule and never a rating. Video that will not play is recorded as neither.
+
+## XP and streaks
+Lesson 40 (five a day), review 20 (two a day), challenge 60 (three a day), assessment 100 (one a day). The same item pays once, except reviews, which can pay once a day. A finished lesson, review, challenge or assessment keeps the streak. Every seven active days earns one freeze, up to two, and a freeze covers one missed day.

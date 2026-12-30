@@ -3,7 +3,7 @@ import { ACADEMY_IDS, type AcademyId } from '../src/content/schema.ts'
 import { library } from '../src/content/library.ts'
 import { ratingEvidence } from '../src/engine/mastery.ts'
 import { rateAll } from '../src/engine/placement.ts'
-import { buildPlan, progress, summarise, type Plan } from '../src/engine/planner.ts'
+import { buildPlan, progress, summarise, summariseMonth, type Plan } from '../src/engine/planner.ts'
 import { awards, streak } from '../src/engine/rewards.ts'
 import type { AppEvent, Confidence, Credit, Profile } from '../src/engine/types.ts'
 import { DEFAULT_WEEK, addDays, localDate, weekKey } from '../src/engine/week.ts'
@@ -44,6 +44,10 @@ describe('planner', () => {
   it('keeps finished sessions when the week is rebuilt', () => { const e = diagnostic({}); const a = plan(e); const x = a.days[0]!.items[0]!; const e2 = [...e, ev('lesson_completed', x.id, '2027-01-08T21:00:00.000Z', { version: 1, minutes: 10 })]; const more = a.days[0]!.items.length > 1; const b = plan(e2, { previous: a, now: '2027-01-08T22:00:00.000Z' }); if (!more) expect(b.days[0]).toEqual(a.days[0]); expect(b.days.slice(1).some(d => d.items.some(i => i.id === x.id))).toBe(false) })
   it('is deterministic', () => { const e = diagnostic({}); expect(plan(e)).toEqual(plan(e)) })
   it('uses demonstrated knowledge to skip familiar lessons', () => { const p = progress(library, diagnostic({ hitting: 1, pitching: 1, infield: 1, outfield: 1, baserunning: 1, iq: 1, mental: 1, analytics: 1, athletic: 1, recovery: 1 })); expect(p.bypassed.size).toBeGreaterThan(0) })
+  it('reports a month against the evidence before it', () => {
+    const e = diagnostic({}); const jan = summariseMonth(library, e, '2027-01'); const all = rateAll(ratingEvidence(e)); expect(jan.from).toBeNull(); expect(jan.to).toBe(Math.round(all.reduce((x, r) => x + r.rating, 0) / all.length)); expect(jan.answers).toBe(e.filter(x => x.type === 'attempt_recorded').length)
+    const feb = summariseMonth(library, e, '2027-02'); expect(feb.from).toBe(jan.to); expect(feb.to).toBe(jan.to); expect(feb.moved).toEqual([]); expect(feb.answers).toBe(0); expect(feb.understood).toEqual([])
+  })
   it('summarises a week without calling skips misses', () => { const e = [...diagnostic({}), ev('lesson_skipped', library.lessons[0]!.id, NOW), ev('lesson_abandoned', library.lessons[3]!.id, NOW)]; const s = summarise(library, e, wk(NOW)); expect(s.skipped).toHaveLength(1); expect(s.abandoned).toHaveLength(1); expect(s.missed).toBe(e.filter(x => x.type === 'attempt_recorded' && x.payload.credit === 0).length) })
 })
 

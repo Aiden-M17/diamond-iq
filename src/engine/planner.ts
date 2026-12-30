@@ -1,6 +1,6 @@
 import { ACADEMY_IDS, type AcademyId, type Lesson, type Library, type Unit } from '../content/schema.ts'
-import { mastery, attempts, type ConceptState } from './mastery.ts'
-import type { Rating } from './placement.ts'
+import { mastery, attempts, ratingEvidence, type ConceptState } from './mastery.ts'
+import { overall, rateAll, type Rating } from './placement.ts'
 import type { AppEvent, Position, Profile } from './types.ts'
 import { addDays, localDate, weekday } from './week.ts'
 
@@ -107,6 +107,14 @@ export function summarise(library: Library, events: readonly AppEvent[], week: s
   const topics = (l: typeof a) => [...new Set(l.map(x => names.get(x.concept) ?? x.concept))]
   const became = (s: string) => [...after.values()].filter(c => c.status === s && before.get(c.concept)?.status !== s).map(c => names.get(c.concept) ?? c.concept)
   return { attempted: a.length, missed: a.filter(x => x.credit === 0).length, skipped: subj('lesson_skipped'), abandoned: subj('lesson_abandoned'), lessons: subj('lesson_completed'), understood: became('demonstrated'), retained: became('retained'), days: new Set(own.map(e => localDate(new Date(e.occurred_at), timeZone))).size, attemptedTopics: topics(a), missedTopics: topics(a.filter(x => x.credit === 0)) }
+}
+export type MonthSummary = { answers: number; full: number; understood: string[]; retained: string[]; missedTopics: string[]; from: number | null; to: number | null; moved: { academy: AcademyId; from: number; to: number }[] }
+/** Compares the evidence at the end of a month with the evidence before it. Months use the player's own time zone. */
+export function summariseMonth(library: Library, events: readonly AppEvent[], month: string, timeZone = 'America/Toronto'): MonthSummary {
+  const of = (e: AppEvent) => localDate(new Date(e.occurred_at), timeZone).slice(0, 7); const old = events.filter(e => of(e) < month), upTo = events.filter(e => of(e) <= month), own = attempts(events.filter(e => of(e) === month))
+  const names = new Map(library.concepts.map(c => [c.id, c.name] as const)); const before = mastery(attempts(old)), after = mastery(attempts(upTo)); const became = (s: string) => [...after.values()].filter(c => c.status === s && before.get(c.concept)?.status !== s).map(c => names.get(c.concept) ?? c.concept)
+  const placed = (l: readonly AppEvent[]) => l.some(e => e.type === 'assessment_completed' && e.payload.mode !== 'monthly'); const a = placed(old) ? rateAll(ratingEvidence(old)) : null, z = placed(upTo) ? rateAll(ratingEvidence(upTo)) : null
+  return { answers: own.length, full: own.filter(x => x.credit === 1).length, understood: became('demonstrated'), retained: became('retained'), missedTopics: [...new Set(own.filter(x => x.credit === 0).map(x => names.get(x.concept) ?? x.concept))], from: a && overall(a), to: z && overall(z), moved: a && z ? z.flatMap((r, i) => (r.rating !== a[i]!.rating ? [{ academy: r.academy, from: a[i]!.rating, to: r.rating }] : [])) : [] }
 }
 function explain(i: Input, theme: AcademyId, names: Map<AcademyId, string>): string[] {
   const out = [`This week's theme is ${names.get(theme)}.`]; if (!i.previous || i.previous.week_key === i.week) return out

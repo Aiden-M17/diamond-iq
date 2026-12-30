@@ -46,7 +46,7 @@ export const sources: Source[] = [
   {
     id: "src-pit-tunnel", title: "Contours in Batter Comparisons: A Trick Up the Sleeve", publisher: "Baseball Prospectus",
     url: "https://www.baseballprospectus.com/?p=32453", checked: '2026-12-30',
-    paraphrase: "Describes tunnelling as making back-to-back pitches look alike until the hitter has to commit, and compares the gap between pitches at that point with the gap at the plate.",
+    paraphrase: "Describes tunneling as making back-to-back pitches look alike until the hitter has to commit, and compares the gap between pitches at that point with the gap at the plate.",
     confidence: "moderate", limitations: "Right-on-right MLB matchups from one season. Pitch speed and other factors were not modeled.",
   },
   {

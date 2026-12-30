@@ -30,3 +30,14 @@ export function fit(day: PlanDay, minutes: number): PlanItem[] {
   const all = [...day.items, ...(day.stretch && !day.items.some(i => i.id === day.stretch!.id) ? [day.stretch] : []), ...(day.items.some(i => i.kind === 'review') ? [] : [day.recovery])].filter(available); const out: PlanItem[] = []; let left = minutes
   for (const i of all) if (i.minutes <= left || !out.length) { out.push(i); left -= i.minutes } return out
 }
+/** An unfinished challenge or review survives a reload of the same tab. It holds question ids and answers, never a score. */
+export type SavedSet = { items: string[]; answers: { response: Response; confidence: Confidence }[]; at: number; session: string; counts: boolean }
+const PREFIX = 'diamond-iq-set:', DAY = 864e5
+export function readSet(key: string, pool: readonly Exercise[], now: number): (Omit<SavedSet, 'items'> & { items: Exercise[] }) | null {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(PREFIX + key) ?? 'null') as SavedSet | null; if (!raw || now - raw.at > DAY || now < raw.at) return null
+    const items = raw.items.map(id => pool.find(x => x.id === id)); if (items.some(x => !x) || !raw.answers.length || raw.answers.length >= items.length) return null
+    return { ...raw, items: items as Exercise[] }
+  } catch { return null }
+}
+export const saveSet = (key: string, v: SavedSet | null) => { try { if (v) sessionStorage.setItem(PREFIX + key, JSON.stringify(v)); else sessionStorage.removeItem(PREFIX + key) } catch { /* storage blocked: the set simply starts again after a reload */ } }

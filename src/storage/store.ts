@@ -96,7 +96,7 @@ export class Store {
     for (const [k, v] of Object.entries(p.data.values) as [Key, never][]) if (v !== undefined) { this.mergeRemote(k, { value: v, updatedAt: '' }); this.onLocalChange() }
     await this.settled(); return { ok: true, added: this.state.events.length - before }
   }
-  async wipe() { const scope = this.state.scope; await this.settled(); this.db?.close(); this.channel?.close(); await new Promise<void>((r, j) => { const q = indexedDB.deleteDatabase(dbName(scope)); q.onsuccess = () => r(); q.onerror = () => j(q.error); q.onblocked = () => r() }); await this.init(scope) }
+  async wipe() { const scope = this.state.scope; try { Object.keys(sessionStorage).filter(k => k.startsWith('diamond-iq-set:')).forEach(k => sessionStorage.removeItem(k)) } catch { /* nothing to clear */ } await this.settled(); this.db?.close(); this.channel?.close(); await new Promise<void>((r, j) => { const q = indexedDB.deleteDatabase(dbName(scope)); q.onsuccess = () => r(); q.onerror = () => j(q.error); q.onblocked = () => r() }); await this.init(scope) }
 
   filmList = async () => (this.db ? (await this.db.getAll('film')).sort((a, b) => b.savedAt.localeCompare(a.savedAt)) : [])
   filmSave = (f: FilmSession) => this.write(async () => { await this.db?.put('film', f); return true })

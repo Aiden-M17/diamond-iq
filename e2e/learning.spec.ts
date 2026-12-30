@@ -48,3 +48,10 @@ test('a double tap answers one question, and film that fails in a challenge is s
   for (let i = 0; i < 5; i++) { await expect(page.getByText(`Question ${i + 1} of 5`)).toBeVisible(); await page.waitForTimeout(400); const b = page.getByRole('button', { name: 'Use a question without video' }); if (await b.count()) { swaps++; await expect(page.locator('main .film')).not.toContainText('hitter waits'); await b.click(); await expect(page.locator('main .film')).toHaveCount(0); await page.waitForTimeout(400) } await page.getByRole('button', { name: "I don't know" }).dblclick() }
   await expect(page.getByRole('heading', { name: 'Not yet' })).toBeVisible(); expect(swaps).toBeGreaterThan(0); expect(await page.locator('section:has(> h2:text-is("Your answers explained")) > details').count()).toBe(5)
 })
+test('a challenge picks up where it stopped after a reload', async ({ page }) => {
+  await film(page); await page.goto('#/learn/analytics'); await page.getByText('Mastery challenge', { exact: true }).click(); await page.getByRole('button', { name: 'Start', exact: true }).click()
+  for (let i = 0; i < 2; i++) { await expect(page.getByText(`Question ${i + 1} of 5`)).toBeVisible(); await page.waitForTimeout(400); await page.getByRole('button', { name: "I don't know" }).click() }
+  await expect(page.getByText('Question 3 of 5')).toBeVisible(); const text = await page.locator('main .prompt').innerText(); await page.reload(); await expect(page.getByText('Question 3 of 5')).toBeVisible(); expect(await page.locator('main .prompt').innerText()).toBe(text)
+  for (let i = 2; i < 5; i++) { await expect(page.getByText(`Question ${i + 1} of 5`)).toBeVisible(); await page.waitForTimeout(400); await page.getByRole('button', { name: "I don't know" }).click() }
+  await expect(page.getByRole('heading', { name: 'Not yet' })).toBeVisible(); await page.goto('#/learn/analytics'); await page.getByText('Mastery challenge', { exact: true }).click(); await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
+})

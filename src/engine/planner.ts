@@ -54,7 +54,7 @@ export function buildPlan(i: Input): Plan {
   const reviewPick = (at: number, avoid: ReadonlySet<string>) => library.units.map(u => {
     const ids = [...new Set(u.review.map(x => x.concept))]; const b = base(u.academy, ids); const due = ids.filter(c => { const d = p.concepts.get(c)?.dueAt; return d !== null && d !== undefined && d <= at })
     if (due.length) { b.s += WEIGHTS.dueReview; b.why.push([WEIGHTS.dueReview, `${conceptName.get(due[0]!)} is due for review`]) }
-    const miss = ids.find(c => (p.concepts.get(c)?.streakMisses ?? 0) >= 2); if (miss) { b.s += 10; b.why.push([39, `repeated misses on ${conceptName.get(miss)} call for a shorter step back`]) }
+    const miss = ids.find(c => (p.concepts.get(c)?.streakMisses ?? 0) >= 2); if (miss) { b.s += 10; b.why.push([10, `repeated misses on ${conceptName.get(miss)} call for a shorter step back`]) }
     if (avoid.has(u.id)) b.s -= 60
     return { u, ...b }
   }).sort((a, b) => b.s - a.s || academyRank(a.u.academy) - academyRank(b.u.academy))[0]!

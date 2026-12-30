@@ -17,9 +17,11 @@ export function ClipPlayer({ id, onUnavailable, handle, showMarks = true, onTime
     const slow = setTimeout(() => { if (!ready) setState(s => (s === 'loading' ? 'slow' : s)) }, 12000)
     const meta = () => { ready = true; el.currentTime = c.start; setState('ready') }
     const tick = () => { if (el.currentTime >= c.end) { el.pause(); if (el.currentTime > c.end + 0.05) el.currentTime = c.end } setT(el.currentTime); cb.current?.(el.currentTime); if (!el.paused) raf = requestAnimationFrame(tick) }
-    const play = () => { setPlaying(true); raf = requestAnimationFrame(tick) }, pause = () => { setPlaying(false); tick() }, fail = () => setState('error'); const last = el.querySelector('source:last-of-type')
-    el.addEventListener('loadedmetadata', meta); el.addEventListener('play', play); el.addEventListener('pause', pause); el.addEventListener('seeked', tick); el.addEventListener('error', fail); last?.addEventListener('error', fail); if (el.readyState >= 1) meta()
-    return () => { clearTimeout(slow); cancelAnimationFrame(raf); el.removeEventListener('loadedmetadata', meta); el.removeEventListener('play', play); el.removeEventListener('pause', pause); el.removeEventListener('seeked', tick); el.removeEventListener('error', fail); last?.removeEventListener('error', fail); el.pause() }
+    const play = () => { setPlaying(true); raf = requestAnimationFrame(tick) }, pause = () => { setPlaying(false); tick() }, fail = () => setState('error'); const sources = [...el.querySelectorAll('source')]
+    // Browsers skip formats they do not know without an error event, so ask the player whether anything is left to try.
+    const check = () => { setTimeout(() => { if (el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fail() }, 50) }
+    el.addEventListener('loadedmetadata', meta); el.addEventListener('play', play); el.addEventListener('pause', pause); el.addEventListener('seeked', tick); el.addEventListener('error', fail); sources.forEach(x => x.addEventListener('error', check)); check(); if (el.readyState >= 1) meta()
+    return () => { clearTimeout(slow); cancelAnimationFrame(raf); el.removeEventListener('loadedmetadata', meta); el.removeEventListener('play', play); el.removeEventListener('pause', pause); el.removeEventListener('seeked', tick); el.removeEventListener('error', fail); sources.forEach(x => x.removeEventListener('error', check)); el.pause() }
   }, [c, n])
   const seek = (x: number) => { const el = v.current; if (!el || !c) return; el.pause(); el.currentTime = Math.min(c.end, Math.max(c.start, x)) }
   useEffect(() => { handle?.({ time: () => v.current?.currentTime ?? c?.start ?? 0, seek }) })  

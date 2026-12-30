@@ -72,7 +72,7 @@ export class Store {
     const placed = events.findLast(e => e.type === 'assessment_completed' && e.payload.mode !== 'monthly'); const outdated = existing && placed && placed.occurred_at > existing.createdAt
     if (existing && !force && !outdated) return existing
     const ratings = rateAll(evidence); const startsOn = existing && !outdated ? existing.startsOn : today
-    const plan = buildPlan({ library, events, ratings, profile: values.profile, startsOn, week, now: this.now().toISOString(), reason: outdated || !previous ? 'placement' : existing ? 'updated' : 'weekly', ...(previous ? { previous } : {}) })
+    const plan = buildPlan({ library, events, ratings, profile: values.profile, startsOn, week, now: new Date(Math.max(this.now().getTime(), Date.parse(events.at(-1)!.occurred_at) + 1)).toISOString(), reason: outdated || !previous ? 'placement' : existing ? 'updated' : 'weekly', ...(previous ? { previous } : {}) })
     this.set('plans', Object.fromEntries(Object.entries({ ...plans, [week]: plan }).sort().slice(-12)))
     const history = values.history ?? []; const last = history.at(-1); if (!last || outdated || !existing) this.set('history', [...history, { at: this.now().toISOString(), reason: (outdated || !previous ? 'assessment' : 'weekly') as 'assessment' | 'weekly', overall: overall(ratings), ratings }].slice(-104))
     return plan

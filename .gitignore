@@ -9,3 +9,6 @@ coverage
 *.local
 recordings
 .DS_Store
+e2e/.state/
+test-results/
+playwright-report/

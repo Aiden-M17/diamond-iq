@@ -1,0 +1,15 @@
+rep-side-04	https://upload.wikimedia.org/wikipedia/commons/1/1a/Hyun-jin_Ryu_Pitching_motion.webm	48	90	30000/1001	-
+rep-side-01	https://upload.wikimedia.org/wikipedia/commons/b/b3/Matt_Belisle_of_the_St.Louis_Cardinals_2015.webm	156	84	30000/1001	-
+rep-side-01s	https://upload.wikimedia.org/wikipedia/commons/b/b3/Matt_Belisle_of_the_St.Louis_Cardinals_2015.webm	462	138	30000/1001	-
+rep-side-02	https://upload.wikimedia.org/wikipedia/commons/b/b4/Tim_Peterson%27s_delivery.webm	53	58	24000/1001	-
+rep-side-03	https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/Kyle_Harrison_vs._Rockies_2023.mpg/Kyle_Harrison_vs._Rockies_2023.mpg.1080p.vp9.webm	102	68	30000/1001	crop=1344:756:384:162
+rep-side-05	https://upload.wikimedia.org/wikipedia/commons/3/34/Steven_Brault%27s_delivery.webm	0	91	24000/1001	-
+rep-side-06	https://upload.wikimedia.org/wikipedia/commons/5/52/Gant_Windup.webm	258	96	30	crop=1152:648:288:162
+rep-side-07	https://upload.wikimedia.org/wikipedia/commons/a/a0/Walter_Johnson_pitching.webm	989	180	30000/1001	crop=474:348:83:6
+rep-side-08	https://upload.wikimedia.org/wikipedia/commons/b/b7/Hiroshima_toyo_carp_2010_number_18.ogv	0	300	30	-
+rep-lmb1-0301	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	8982	96	30	split[a][b];[b]crop=490:60:540:850,gblur=sigma=26[c];[a][c]overlay=540:850
+rep-lmb1-1594	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	47820	96	30	split[a][b];[b]crop=550:90:480:808,gblur=sigma=26[c];[a][c]overlay=480:808
+rep-lmb1-2217	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	66486	90	30	split[a][b];[b]crop=550:82:480:766,gblur=sigma=26[c];[a][c]overlay=480:766
+rep-lmb1-2256	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	67632	90	30	split[a][b];[b]crop=550:82:480:756,gblur=sigma=26[c];[a][c]overlay=480:756
+rep-lmb1-2296	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	68862	90	30	split[a][b];[b]crop=550:82:480:756,gblur=sigma=26[c];[a][c]overlay=480:756
+rep-lmb2-1607	https://upload.wikimedia.org/wikipedia/commons/8/8a/Caciques_de_Distrito_vs_Guerreros_de_Lara_-_Estadio_Antonio_Herrera_Guti%C3%A9rrez_-_LMBP_%2824-06-26%29..webm	48180	72	30	-

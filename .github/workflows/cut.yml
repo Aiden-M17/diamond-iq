@@ -1,0 +1,25 @@
+name: Trim film
+on:
+  push:
+    branches: [film-cuts]
+    paths: [cuts.tsv, cut.sh, .github/workflows/cut.yml]
+permissions:
+  contents: write
+concurrency:
+  group: film-cuts
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: bash cut.sh
+      - name: Save the clips
+        if: always()
+        run: |
+          git config user.name "Diamond IQ Editors"
+          git config user.email "editors@diamond-iq.invalid"
+          git add film posters report.txt
+          git diff --cached --quiet || git commit -qm "Add trimmed clips"
+          git push

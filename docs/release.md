@@ -15,8 +15,8 @@ Players see "A new version is ready" on their next visit and choose when to upda
 
 ## First setup
 1. In the repository, open **Settings → Pages → Build and deployment** and choose **GitHub Actions**.
-2. For sync and groups only, open **Settings → Secrets and variables → Actions → Variables** and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Both are visible in the public site by design. Never add the service-role key.
-3. Run **Deploy** again after changing either one. To turn groups off, delete both variables and deploy.
+2. The Supabase address and publishable key are in `.github/workflows/deploy.yml`. Both are visible in the public site by design. To use another project, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under **Settings → Secrets and variables → Actions → Variables**, which take priority. Never add the service-role key.
+3. Run **Deploy** again after changing either one. To turn sign-in and groups off, delete both lines from `deploy.yml` and push.
 
 ## Turn on sync and private groups
 Follow `docs/database.md` to create the tables. In Supabase, open **Authentication → URL Configuration**. Set the Site URL to the exact site address, ending in `/diamond-iq/`, and add the same address and `http://localhost:5173/diamond-iq/` as redirect URLs. Turn on Google under **Authentication → Providers** and type its client ID and secret there, never in this repository.

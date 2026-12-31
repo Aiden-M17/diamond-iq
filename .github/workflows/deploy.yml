@@ -39,8 +39,9 @@ jobs:
       - run: npm run validate:content && npm test && npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # Both values are public by design: every visitor's browser receives them. The database rules protect the data.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://utjxfjvlzijqbvcvkhze.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_F2bwuDYSwVu973vtNzUc1A_pIy4D4KA' }}
       - name: Only the finished site may be published
         run: '! find dist -name "*.map" -o -name ".env*" | grep .'
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

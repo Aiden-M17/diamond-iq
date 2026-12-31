@@ -1,5 +1,5 @@
 import { ACADEMY_IDS, type AcademyId, type Lesson, type Library, type Unit } from '../content/schema.ts'
-import { mastery, attempts, ratingEvidence, type ConceptState } from './mastery.ts'
+import { mastery, attempts, independent, ratingEvidence, type ConceptState } from './mastery.ts'
 import { overall, rateAll, type Rating } from './placement.ts'
 import type { AppEvent, Position, Profile } from './types.ts'
 import { addDays, localDate, weekday } from './week.ts'
@@ -13,6 +13,13 @@ export const WEIGHTS = { dueReview: 40, gap: 30, confidentError: 25, goal: 14, p
 export const POSITION_ACADEMIES: Record<Position, AcademyId[]> = { P: ['pitching'], C: ['pitching', 'iq'], IF: ['infield'], OF: ['outfield'] }
 /** A player who keeps missing should not be sent from one challenge to the next. */
 export const MAX_CHALLENGES = 2
+/** Units a player skips straight to the end of are confirmed by challenge, so a strong player may meet more of them. */
+export const MAX_CHALLENGES_STRONG = 4
+/** Below this overall rating misses are everywhere, so the plan follows goals and position instead of single wrong answers. */
+export const STARTING_OUT = 45
+export const STARTING_WEIGHTS = { ...WEIGHTS, confidentError: 8, goal: 28, position: 20, lowEvidence: 0 } as const
+/** A subject is strong when hard questions were answered twice and the rating reaches tier 3's ceiling. */
+const strongSubject = (r: Rating) => r.provenTier >= 4 && r.rating >= 72
 export const REVIEW_MINUTES = 5, CHALLENGE_MINUTES = 12
 
 export type Input = { library: Library; events: readonly AppEvent[]; ratings: readonly Rating[]; profile: Profile; startsOn: string; week: string; now: string; reason: Plan['reason']; previous?: Plan; /** When this week's plan was first made, if this is a rebuild. */ since?: string | null }
@@ -21,7 +28,9 @@ export type Progress = { completed: Set<string>; passed: Set<string>; bypassed: 
 export function progress(library: Library, events: readonly AppEvent[]): Progress {
   const concepts = mastery(attempts(events)); const known = (c: string) => ['demonstrated', 'retained'].includes(concepts.get(c)?.status ?? '')
   const passed = new Set(events.filter(e => e.type === 'challenge_passed').map(e => e.subject)); const completed = new Set(events.filter(e => e.type === 'lesson_completed').map(e => e.subject))
-  const bypassed = new Set(library.lessons.filter(l => !completed.has(l.id) && (passed.has(l.unit) || l.concepts.every(known))).map(l => l.id))
+  // In a strong subject, one hard question answered well with no miss on that idea is enough to skip ahead. The unit's challenge then checks it on new questions.
+  const strong = new Set(rateAll(ratingEvidence(events)).filter(strongSubject).map(r => r.academy)); const own = independent(attempts(events)); const missed = new Set(own.filter(a => a.credit === 0).map(a => a.concept)); const hard = new Set(own.filter(a => a.credit === 1 && a.tier >= 4 && a.confidence !== 'unsure' && strong.has(a.academy) && !missed.has(a.concept)).map(a => a.concept))
+  const bypassed = new Set(library.lessons.filter(l => !completed.has(l.id) && (passed.has(l.unit) || l.concepts.every(c => known(c) || hard.has(c)))).map(l => l.id))
   return { completed, passed, bypassed, concepts }
 }
 export const lessonOpen = (l: Lesson, p: Progress, extra: ReadonlySet<string> = new Set()) => l.prerequisites.every(r => p.completed.has(r) || p.bypassed.has(r) || extra.has(r))
@@ -33,13 +42,14 @@ export function buildPlan(i: Input): Plan {
   const rating = new Map(i.ratings.map(r => [r.academy, r])); const wanted = new Set(profile.positions.flatMap(x => POSITION_ACADEMIES[x]))
   const skippedAt = new Map(i.events.filter(e => e.type === 'lesson_skipped' || e.type === 'lesson_abandoned').map(e => [e.subject, Date.parse(e.occurred_at)]))
 
-  const base = (academy: AcademyId, ids: readonly string[]) => {
+  const level = i.ratings.length ? overall(i.ratings) : null; const lessonWeights = level !== null && level < STARTING_OUT ? STARTING_WEIGHTS : WEIGHTS
+  const base = (academy: AcademyId, ids: readonly string[], W: Record<keyof typeof WEIGHTS, number> = WEIGHTS) => {
     const r = rating.get(academy); const why: [number, string][] = []; let s = 0; const add = (n: number, t: string) => { s += n; why.push([n, t]) }
     const gap = WEIGHTS.gap * (1 - (r?.rating ?? 0) / 99); add(gap, r ? `your ${nameOf.get(academy)} rating is ${r.rating}, so there is room to grow` : 'this area has not been measured yet')
-    if (r?.lowEvidence) add(WEIGHTS.lowEvidence, 'there is not much evidence here yet')
-    const err = ids.find(c => p.concepts.get(c)?.status === 'contrast'); if (err) add(WEIGHTS.confidentError, `you were confident on a missed question about ${conceptName.get(err)}`)
+    if (r?.lowEvidence && W.lowEvidence) add(W.lowEvidence, 'there is not much evidence here yet')
+    const err = ids.find(c => p.concepts.get(c)?.status === 'contrast'); if (err) add(W.confidentError, `you were confident on a missed question about ${conceptName.get(err)}`)
     const conf = ids.find(c => p.concepts.get(c)?.status === 'confirm'); if (conf) add(WEIGHTS.confirm, `an unsure correct answer on ${conceptName.get(conf)} needs a fresh check`)
-    if (profile.goals.includes(academy)) add(WEIGHTS.goal, 'you chose it as a goal'); if (wanted.has(academy)) add(WEIGHTS.position, 'it fits your position')
+    if (profile.goals.includes(academy)) add(W.goal, 'you chose it as a goal'); if (wanted.has(academy)) add(W.position, 'it fits your position')
     return { s, why }
   }
   const best = (why: [number, string][]) => [...why].sort((a, b) => b[0] - a[0]).slice(0, 2).map(w => w[1]).join(', and ')
@@ -47,7 +57,7 @@ export function buildPlan(i: Input): Plan {
 
   const lessonPick = (budget: number, theme?: AcademyId) => library.lessons.flatMap(l => {
     const u = unitOf.get(l.unit); if (!u || planned.has(l.id) || p.completed.has(l.id) || p.bypassed.has(l.id) || l.minutes > budget || !lessonOpen(l, p, planned)) return []
-    const b = base(u.academy, l.concepts); b.s += WEIGHTS.novelty + (usedAcademy.get(u.academy) ?? 0) * WEIGHTS.repeatAcademy + (u.academy === theme ? WEIGHTS.theme : 0)
+    const b = base(u.academy, l.concepts, lessonWeights); b.s += WEIGHTS.novelty + (usedAcademy.get(u.academy) ?? 0) * WEIGHTS.repeatAcademy + (u.academy === theme ? WEIGHTS.theme : 0)
     const sk = skippedAt.get(l.id); if (sk && now - sk < 3 * 864e5) b.s += WEIGHTS.recentSkip
     return [{ l, u, ...b }]
   }).sort((a, b) => b.s - a.s || academyRank(a.u.academy) - academyRank(b.u.academy) || order.get(a.l.id)! - order.get(b.l.id)!)[0]
@@ -61,6 +71,7 @@ export function buildPlan(i: Input): Plan {
     return { u, ...b }
   }).sort((a, b) => b.s - a.s || academyRank(a.u.academy) - academyRank(b.u.academy))[0]!
 
+  const wish = (u: Unit) => Number(profile.goals.includes(u.academy)) * 2 + Number(wanted.has(u.academy))
   const review = (u: Unit): PlanItem => ({ kind: 'review', id: u.id, minutes: REVIEW_MINUTES, academy: u.academy })
   const first = lessonPick(60); const theme = first?.u.academy ?? reviewPick(now, new Set()).u.academy; const days: PlanDay[] = []; let challenges = 0; const reviewed = new Set<string>()
   const kept = new Map((i.previous?.week_key === i.week ? i.previous.days : []).filter(d => d.items.some(x => done(x, i.events, i.previous!.createdAt))).map(d => [d.date, d]))
@@ -71,7 +82,7 @@ export function buildPlan(i: Input): Plan {
     const old = kept.get(date); if (old) { days.push(old); continue }
     if (reviewed.size >= library.units.length) reviewed.clear()
     const rv = reviewPick(at, reviewed); const items: PlanItem[] = []; let why = '', goal = '', repeat = false
-    const gate = budget >= CHALLENGE_MINUTES && challenges < MAX_CHALLENGES ? library.units.find(u => !p.passed.has(u.id) && !planned.has(u.id) && u.lessons.every(l => p.completed.has(l) || p.bypassed.has(l) || planned.has(l)) && !days.at(-1)?.items.some(x => u.lessons.includes(x.id))) : undefined
+    const gate = budget >= CHALLENGE_MINUTES && challenges < (level !== null && level >= 72 ? MAX_CHALLENGES_STRONG : MAX_CHALLENGES) ? [...library.units].sort((a, b) => wish(b) - wish(a)).find(u => !p.passed.has(u.id) && !planned.has(u.id) && u.lessons.every(l => p.completed.has(l) || p.bypassed.has(l) || planned.has(l)) && !days.at(-1)?.items.some(x => u.lessons.includes(x.id))) : undefined
     const pick = budget >= 8 ? lessonPick(budget, n % 2 === 0 ? theme : undefined) : undefined
     if (gate && (n % 2 === 1 || !pick)) {
       challenges++; planned.add(gate.id); items.push({ kind: 'challenge', id: gate.id, minutes: CHALLENGE_MINUTES, academy: gate.academy }); goal = `Show what you know: ${gate.title}`

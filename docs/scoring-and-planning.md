@@ -11,6 +11,8 @@ Each subject starts at tier 3. Two full-credit points in a row move it up a tier
 ## Mastery
 An idea is *demonstrated* after full credit on two different new questions at tier 2 or above, neither marked unsure. It is *retained* after full credit on another new question at least 24 hours later. Two new misses in a row return it to learning. A confident miss asks for a contrasting example. An unsure correct answer asks for a fresh check.
 
+A lesson is skipped when every idea in it is demonstrated. In a strong subject (rating 72 or more, with two hard questions right), one hard question answered well and no miss is enough. The unit's challenge then checks the idea on new questions, and a miss brings the lesson back. Skipped lessons can still be opened.
+
 Reviews come back after 1, 3, 7, 14 and 30 days. Full credit lengthens the gap, half credit keeps it and a miss starts it again. Several answers in one sitting count once. After two misses in a row on an idea, the next review also brings back the earlier ideas it builds on.
 
 A challenge has five questions and passes at four credits, but only when at least four of the questions have not been seen in the last seven days. An unfinished challenge continues after a reload in the same tab, for up to a day.
@@ -18,7 +20,7 @@ A challenge has five questions and passes at four credits, but only when at leas
 ## Weekly plan
 One plan exists for each week, which starts Saturday at 08:00 in America/Toronto unless the player changes it. The week key is the date of that Saturday. A phone that is closed cannot run anything, so the plan is made the next time the app opens, returns to the front or syncs. Two devices that both make a plan keep the newer one, and finished days stay.
 
-Every possible lesson and review is scored with the points below. Nothing is random. A week has at most two challenges.
+Every possible lesson and review is scored with the points below. Nothing is random. A week has at most two challenges, or four for a player rated 72 or more, because they skip more lessons. Units in a goal or position come first.
 
 | Reason | Points |
 | --- | --- |
@@ -35,6 +37,8 @@ Every possible lesson and review is scored with the points below. Nothing is ran
 | Subject already used this week, each time | −11 |
 | Skipped in the last three days | −18 |
 | Review pool already used this week | −60 |
+
+For lessons, a player rated under 45 overall gets 28 points for a goal, 20 for a position, 8 for a confident miss and none for low evidence. Misses are everywhere at that stage, so the plan starts with what they came to learn.
 
 Ties go to the earlier academy in the standard order, then the earlier lesson. A lesson must fit the day's time and its earlier lessons must be finished, already known or planned earlier in the week. The top subject becomes the theme. When there are no new lessons, days are labeled as review and use different questions.
 Skipping and leaving a lesson unfinished change the schedule and never a rating. Video that will not play is recorded as neither.

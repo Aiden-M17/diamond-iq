@@ -14,7 +14,7 @@ export function ClipPlayer({ id, onUnavailable, handle, showMarks = true, onTime
   const cb = useRef(onTime); useEffect(() => { cb.current = onTime })
   useEffect(() => {
     const el = v.current; if (!el || !c) return; let raf = 0; let ready = false
-    const slow = setTimeout(() => { if (!ready) setState(s => (s === 'loading' ? 'slow' : s)) }, 12000)
+    const slow = setTimeout(() => { if (!ready) setState(s => (s === 'loading' ? 'slow' : s)) }, 5000)
     const meta = () => { ready = true; el.currentTime = c.start; setState('ready') }
     const tick = () => { if (el.currentTime >= c.end) { el.pause(); if (el.currentTime > c.end + 0.05) el.currentTime = c.end } setT(el.currentTime); cb.current?.(el.currentTime); if (!el.paused) raf = requestAnimationFrame(tick) }
     const play = () => { setPlaying(true); raf = requestAnimationFrame(tick) }, pause = () => { setPlaying(false); tick() }, fail = () => setState('error'); const sources = [...el.querySelectorAll('source')]
@@ -32,7 +32,7 @@ export function ClipPlayer({ id, onUnavailable, handle, showMarks = true, onTime
   return <div className="film">
     <video key={n} ref={v} playsInline preload="metadata" muted aria-label={showMarks ? `${c.title}. ${c.textAlternative}` : c.title} onClick={toggle}>{c.files.map(f => <source key={f.src} src={`${f.src}#t=${c.start}`} type={f.type} />)}</video>
     <div className="bar">
-      {state === 'slow' && <div className="row small" role="status"><span>The video is slow to load.</span>{onUnavailable && <button className="btn" onClick={onUnavailable}>{swapLabel}</button>}</div>}
+      {state === 'slow' && <div className="row small" role="status"><span>Still loading. Full game film can take up to 20 seconds the first time.</span><button className="btn" onClick={() => { setState('loading'); setN(x => x + 1) }}>Reload the video</button>{onUnavailable && <button className="btn" onClick={onUnavailable}>{swapLabel}</button>}</div>}
       <input type="range" aria-label="Position in clip" min={c.start} max={c.end} step={0.01} value={Math.min(c.end, Math.max(c.start, t))} aria-valuetext={`${t.toFixed(2)} seconds, from ${c.start} to ${c.end}`} onChange={e => seek(Number(e.target.value))} />
       <div className="row between"><div className="row" style={{ gap: '.1rem' }}>
         <button className="iconbtn" aria-label="Back one step" onClick={() => seek((v.current?.currentTime ?? t) - 1 / c.fps)}><Icon n="back" /></button>

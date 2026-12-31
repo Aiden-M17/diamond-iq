@@ -8,7 +8,7 @@ const versions = (dir: string, name: string): Clip['files'] => [
 ]
 const GAME = 'Samanes_vs_Delfines_-_LIGA_MAYOR_DE_B%C3%89ISBOL_PROFESIONAL.webm'
 const review = { method: 'Frames viewed one by one in a browser at 0.06 to 0.9 second spacing, then timestamps written from those frames', on: '2026-12-30', status: 'verified' as const }
-type Facts = Pick<Clip, 'id' | 'title' | 'start' | 'end' | 'camera' | 'observed' | 'cannotShow' | 'textAlternative' | 'marks'> & Partial<Pick<Clip, 'slowMotion' | 'alternative'>>
+type Facts = Pick<Clip, 'id' | 'title' | 'start' | 'end' | 'camera' | 'observed' | 'cannotShow' | 'textAlternative' | 'marks'> & Partial<Pick<Clip, 'slowMotion' | 'alternative' | 'files'>>
 const game = (f: Facts): Clip => ({
   files: [{ src: `${base}e/e7/${GAME}`, type: 'video/webm' }, { src: `${base}transcoded/e/e7/${GAME}/${GAME}.240p.vp9.webm`, type: 'video/webm' }],
   sourceUrl: page + GAME, creator: 'TVES (Venezuela), 2023 professional league broadcast', licence: 'Public domain', fps: 30, slowMotion: false, genuine: true, review, ...f,
@@ -51,6 +51,8 @@ export const clips: Clip[] = [
   }),
   own('b/b4', "Tim_Peterson%27s_delivery.webm", 'D. Benjamin Miller, Wikimedia Commons', 'CC0', CC0, {
     id: 'clip-pit-rhp-high', title: 'Right-handed delivery from the stands', start: 1.9, end: 4.6, alternative: 'clip-pit-lhp-high',
+    // The original is small, so Commons made no 480p copy of it.
+    files: [{ src: `${base}b/b4/Tim_Peterson%27s_delivery.webm`, type: 'video/webm' }, { src: `${base}transcoded/b/b4/Tim_Peterson%27s_delivery.webm/Tim_Peterson%27s_delivery.webm.360p.mpeg4.mov`, type: 'video/quicktime' }],
     camera: 'High in the stands on the third-base side.', observed: 'The knee is near its top at 2.85. The body is moving down the mound by 3.27, the front foot is down near 3.45, and the ball is in flight by about 3.69.',
     cannotShow: 'Small arm details, pitch type or speed. The high view also shortens the apparent stride.', textAlternative: 'A right-handed pitcher lifts the front leg, drives down the mound, lands with a long stride and releases the ball.',
     marks: [{ t: 2.85, label: 'Top of leg lift' }, { t: 3.27, label: 'Moving down the mound' }, { t: 3.45, label: 'Front foot down' }, { t: 3.69, label: 'Ball in flight' }],

@@ -1,115 +1,157 @@
-rep-side-04	https://upload.wikimedia.org/wikipedia/commons/1/1a/Hyun-jin_Ryu_Pitching_motion.webm	48	90	30000/1001	-
-rep-side-01	https://upload.wikimedia.org/wikipedia/commons/b/b3/Matt_Belisle_of_the_St.Louis_Cardinals_2015.webm	156	84	30000/1001	-
-rep-side-01s	https://upload.wikimedia.org/wikipedia/commons/b/b3/Matt_Belisle_of_the_St.Louis_Cardinals_2015.webm	462	138	30000/1001	-
-rep-side-02	https://upload.wikimedia.org/wikipedia/commons/b/b4/Tim_Peterson%27s_delivery.webm	53	58	24000/1001	-
-rep-side-03	https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/Kyle_Harrison_vs._Rockies_2023.mpg/Kyle_Harrison_vs._Rockies_2023.mpg.1080p.vp9.webm	102	68	30000/1001	crop=1344:756:384:162
-rep-side-05	https://upload.wikimedia.org/wikipedia/commons/3/34/Steven_Brault%27s_delivery.webm	0	91	24000/1001	-
-rep-side-06	https://upload.wikimedia.org/wikipedia/commons/5/52/Gant_Windup.webm	258	96	30	crop=1152:648:288:162
-rep-side-07	https://upload.wikimedia.org/wikipedia/commons/a/a0/Walter_Johnson_pitching.webm	989	180	30000/1001	crop=474:348:83:6
-rep-side-08	https://upload.wikimedia.org/wikipedia/commons/b/b7/Hiroshima_toyo_carp_2010_number_18.ogv	0	300	30	-
-rep-lmb1-0301	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	8982	96	30	split[a][b];[b]crop=490:60:540:850,gblur=sigma=26[c];[a][c]overlay=540:850
-rep-lmb1-1594	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	47820	96	30	split[a][b];[b]crop=550:90:480:808,gblur=sigma=26[c];[a][c]overlay=480:808
-rep-lmb1-2217	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	66486	90	30	split[a][b];[b]crop=550:82:480:766,gblur=sigma=26[c];[a][c]overlay=480:766
-rep-lmb1-2256	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	67632	90	30	split[a][b];[b]crop=550:82:480:756,gblur=sigma=26[c];[a][c]overlay=480:756
-rep-lmb1-2296	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	68862	90	30	split[a][b];[b]crop=550:82:480:756,gblur=sigma=26[c];[a][c]overlay=480:756
-rep-lmb2-1607	https://upload.wikimedia.org/wikipedia/commons/8/8a/Caciques_de_Distrito_vs_Guerreros_de_Lara_-_Estadio_Antonio_Herrera_Guti%C3%A9rrez_-_LMBP_%2824-06-26%29..webm	48180	72	30	-
-rep-dc26-00566	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	16926	234	30	-	26
-rep-dc26-01781	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	53361	219	30	-	26
-rep-dc26-01804-close	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	54108	197	30	-	26
-rep-dc26-01835-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	54990	90	30	-	26
-rep-dc26-01887-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	56562	87	30	-	26
-rep-dc26-02081	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	62370	189	30	-	26
-rep-dc26-02080-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	62379	57	30	-	26
-rep-dc26-02127	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	63729	225	30	-	26
-rep-dc26-02322	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	69435	339	30	-	26
-rep-dc26-02320-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	69561	81	30	-	26
-rep-dc26-02338-wide	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	70112	175	30	-	26
-rep-dc26-02376-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	71235	84	30	-	26
-rep-dc26-02418	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	72444	213	30	-	26
-rep-dc26-02436-side	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	73071	201	30	-	26
-rep-dc26-02444	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	73302	336	30	-	26
-rep-dc26-02845-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	85311	87	30	-	26
-rep-dc26-03117-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	93459	66	30	-	26
-rep-dc26-03302	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	98985	273	30	-	26
-rep-dc26-03480	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	104325	273	30	-	26
-rep-dc26-03575	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	107175	303	30	-	26
-rep-dc26-03637-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	109050	90	30	-	26
-rep-dc26-05550	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	166410	300	30	-	26
-rep-dc26-06130	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	183834	228	30	-	26
-rep-dc26-06154-close	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	184554	300	30	-	26
-rep-dc26-06247	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	187350	249	30	-	26
-rep-dc26-07087	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	212550	309	30	-	26
-rep-dc26-07111-wide	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	213326	394	30	-	26
-rep-dc26-07490	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	224640	312	30	-	26
-rep-dc26-08365	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	250875	315	30	-	26
-rep-dc26-09572	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	287079	285	30	-	26
-rep-dc26-09594-wide	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	287811	181	30	-	26
-rep-gs26-00428	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	12774	237	30	-	26
-rep-gs26-00487	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	14535	255	30	-	26
-rep-gs26-00505-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	15140	239	30	-	26
-rep-gs26-00663	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	19830	222	30	-	26
-rep-gs26-00885	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	26490	240	30	-	26
-rep-gs26-00983	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	29385	273	30	-	26
-rep-gs26-01149	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	34395	360	30	-	26
-rep-gs26-01197	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	35844	210	30	-	26
-rep-gs26-02929	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	87765	285	30	-	26
-rep-gs26-02973-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	89178	237	30	-	26
-rep-gs26-03208	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	96108	288	30	-	26
-rep-gs26-03683	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	110424	324	30	-	26
-rep-gs26-03775	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	113184	336	30	-	26
-rep-gs26-03916	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	117460	218	30	-	26
-rep-gs26-04006	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	120114	324	30	-	26
-rep-gs26-04269	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	128004	336	30	-	26
-rep-gs26-04637	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	139020	300	30	-	26
-rep-gs26-04661-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	139830	240	30	-	26
-rep-gs26-05222	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	156642	99	30	-	26
-rep-gs26-05248	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	157338	297	30	-	26
-rep-gs26-05268-side	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	158048	94	30	-	26
-rep-gs26-05447	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	163350	255	30	-	26
-rep-gs26-06302	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	189072	168	30	-	26
-rep-gs26-06930	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	207825	375	30	-	26
-rep-gs26-06958-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	208728	234	30	-	26
-rep-gs26-06985	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	209484	366	30	-	26
-rep-gs26-07244	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	217254	216	30	-	26
-rep-gs26-08244	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	247140	450	30	-	26
-rep-gs26-08506-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	255168	236	30	-	26
-rep-gs26-08534	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	255849	318	30	-	26
-rep-gs26-08556-replay	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	256673	52	30	-	26
-rep-gs26-08771	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	263010	174	30	-	26
-rep-gs26-08783-side	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	263492	167	30	-	26
-rep-gs26-09675	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	290184	237	30	-	26
-rep-gs26-09713	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	291285	240	30	-	26
-rep-gs26-09788	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	293574	372	30	-	26
-rep-gs26-09865	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	295884	246	30	-	26
-rep-gs26-09954	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	298524	228	30	-	26
-rep-gs26-10260	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	307734	216	30	-	26
-rep-gs26-10285-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	308538	249	30	-	26
-rep-gs26-10345	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	310302	246	30	-	26
-rep-sm26-00513-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	15351	90	30	-	26
-rep-sm26-00561-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	16779	87	30	-	26
-rep-sm26-01042-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	31221	90	30	-	26
-rep-sm26-01146-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	34332	87	30	-	26
-rep-sm26-01210	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	36225	360	30	-	26
-rep-sm26-01295-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	38805	90	30	-	26
-rep-sm26-01313	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	39345	165	30	-	26
-rep-sm26-01335	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	39945	390	30	-	26
-rep-sm26-01400	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	41835	420	30	-	26
-rep-sm26-01575-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	47214	87	30	-	26
-rep-sm26-01731-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	51885	90	30	-	26
-rep-sm26-02440-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	73155	87	30	-	26
-rep-sm26-02605-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	78126	54	30	-	26
-rep-sm26-02795	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	83775	255	30	-	26
-rep-sm26-02927	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	87735	255	30	-	26
-rep-sm26-03357	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	100635	195	30	-	26
-rep-sm26-03374	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	101145	150	30	-	26
-rep-sm26-03516	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	105405	285	30	-	26
-rep-sm26-03731	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	111855	375	30	-	26
-rep-sm26-03873	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	116115	174	30	-	26
-rep-sm26-03892	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	116655	285	30	-	26
-rep-sm26-05336	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	160005	270	30	-	26
-rep-sm26-05402	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	162000	306	30	-	26
-rep-sm26-05471	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	164055	345	30	-	26
-rep-sm26-05556	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	166605	285	30	-	26
-rep-sm26-05962	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	178785	255	30	-	26
-rep-sm26-06788	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	203565	285	30	-	26
-rep-sm26-08657	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	259650	465	30	-	26
+rep-side-04	https://upload.wikimedia.org/wikipedia/commons/1/1a/Hyun-jin_Ryu_Pitching_motion.webm	48	90	30000/1001	-	23	-
+rep-side-01	https://upload.wikimedia.org/wikipedia/commons/b/b3/Matt_Belisle_of_the_St.Louis_Cardinals_2015.webm	156	84	30000/1001	-	23	-
+rep-side-01s	https://upload.wikimedia.org/wikipedia/commons/b/b3/Matt_Belisle_of_the_St.Louis_Cardinals_2015.webm	462	138	30000/1001	-	23	-
+rep-side-02	https://upload.wikimedia.org/wikipedia/commons/b/b4/Tim_Peterson%27s_delivery.webm	53	58	24000/1001	-	23	-
+rep-side-03	https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/Kyle_Harrison_vs._Rockies_2023.mpg/Kyle_Harrison_vs._Rockies_2023.mpg.1080p.vp9.webm	102	68	30000/1001	crop=1344:756:384:162	23	-
+rep-side-05	https://upload.wikimedia.org/wikipedia/commons/3/34/Steven_Brault%27s_delivery.webm	0	91	24000/1001	-	23	-
+rep-side-06	https://upload.wikimedia.org/wikipedia/commons/5/52/Gant_Windup.webm	206	77	24000/1001	crop=1152:648:288:162	23	-
+rep-side-07	https://upload.wikimedia.org/wikipedia/commons/a/a0/Walter_Johnson_pitching.webm	989	180	30000/1001	crop=474:348:83:6	23	-
+rep-side-08	https://upload.wikimedia.org/wikipedia/commons/b/b7/Hiroshima_toyo_carp_2010_number_18.ogv	0	233	24	-	23	-
+rep-lmb1-0301	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	8982	96	30	split[a][b];[b]crop=490:60:540:850,gblur=sigma=26[c];[a][c]overlay=540:850	23	-
+rep-lmb1-1594	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	47820	96	30	split[a][b];[b]crop=550:90:480:808,gblur=sigma=26[c];[a][c]overlay=480:808	23	-
+rep-lmb1-2217	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	66486	90	30	split[a][b];[b]crop=550:82:480:766,gblur=sigma=26[c];[a][c]overlay=480:766	23	-
+rep-lmb1-2256	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	67632	90	30	split[a][b];[b]crop=550:82:480:756,gblur=sigma=26[c];[a][c]overlay=480:756	23	-
+rep-lmb1-2296	https://upload.wikimedia.org/wikipedia/commons/1/1a/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_de_Lara_vs_Caciques_de_Distrito_Capital.webm	68862	90	30	split[a][b];[b]crop=550:82:480:756,gblur=sigma=26[c];[a][c]overlay=480:756	23	-
+rep-lmb2-1607	https://upload.wikimedia.org/wikipedia/commons/8/8a/Caciques_de_Distrito_vs_Guerreros_de_Lara_-_Estadio_Antonio_Herrera_Guti%C3%A9rrez_-_LMBP_%2824-06-26%29..webm	48180	72	30	-	23	0:9999:0.105:0.10:0.15:0.175
+rep-dc26-00566	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	16926	234	30	-	26	auto:dc26
+rep-dc26-01781	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	53361	219	30	-	26	auto:dc26
+rep-dc26-01804-close	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	54108	197	30	-	26	auto:dc26
+rep-dc26-01835-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	54990	90	30	-	26	-
+rep-dc26-01887-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	56562	87	30	-	26	-
+rep-dc26-02081	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	62370	189	30	-	26	auto:dc26
+rep-dc26-02080-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	62379	57	30	-	26	-
+rep-dc26-02127	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	63729	225	30	-	26	auto:dc26
+rep-dc26-02322	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	69435	339	30	-	26	auto:dc26
+rep-dc26-02320-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	69561	81	30	-	26	-
+rep-dc26-02338-wide	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	70112	175	30	-	26	auto:dc26
+rep-dc26-02376-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	71235	84	30	-	26	-
+rep-dc26-02418	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	72444	213	30	-	26	auto:dc26
+rep-dc26-02436-side	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	73071	201	30	-	26	auto:dc26
+rep-dc26-02444	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	73302	336	30	-	26	auto:dc26
+rep-dc26-02845-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	85311	87	30	-	26	-
+rep-dc26-03117-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	93459	60	30	-	26	-
+rep-dc26-03302	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	98985	273	30	-	26	auto:dc26
+rep-dc26-03480	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	104325	273	30	-	26	auto:dc26
+rep-dc26-03575	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	107175	303	30	-	26	auto:dc26
+rep-dc26-03637-pitch	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	109050	90	30	-	26	-
+rep-dc26-05550	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	166410	300	30	-	26	auto:dc26
+rep-dc26-06130	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	183834	228	30	-	26	auto:dc26
+rep-dc26-06154-close	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	184554	300	30	-	26	auto:dc26
+rep-dc26-06247	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	187350	249	30	-	26	auto:dc26
+rep-dc26-07087	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	212550	309	30	-	26	auto:dc26
+rep-dc26-07111-wide	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	213326	394	30	-	26	auto:dc26
+rep-dc26-07490	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	224640	312	30	-	26	auto:dc26
+rep-dc26-08365	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	250875	315	30	-	26	auto:dc26
+rep-dc26-09572	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	287079	285	30	-	26	auto:dc26
+rep-dc26-09594-wide	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	287811	181	30	-	26	auto:dc26
+rep-gs26-00428	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	12774	237	30	-	26	auto:gs26
+rep-gs26-00487	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	14535	255	30	-	26	auto:gs26
+rep-gs26-00505-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	15140	239	30	-	26	auto:gs26
+rep-gs26-00663	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	19830	222	30	-	26	auto:gs26
+rep-gs26-00885	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	26490	240	30	-	26	auto:gs26
+rep-gs26-00983	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	29385	273	30	-	26	auto:gs26
+rep-gs26-01149	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	34395	360	30	-	26	auto:gs26
+rep-gs26-01197	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	35844	210	30	-	26	auto:gs26
+rep-gs26-02929	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	87765	285	30	-	26	auto:gs26
+rep-gs26-02973-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	89178	237	30	-	26	auto:gs26
+rep-gs26-03208	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	96108	288	30	-	26	auto:gs26
+rep-gs26-03683	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	110424	324	30	-	26	auto:gs26
+rep-gs26-03775	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	113184	336	30	-	26	auto:gs26
+rep-gs26-03916	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	117460	218	30	-	26	auto:gs26
+rep-gs26-04006	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	120114	324	30	-	26	auto:gs26
+rep-gs26-04269	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	128004	336	30	-	26	auto:gs26
+rep-gs26-04637	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	139020	300	30	-	26	auto:gs26
+rep-gs26-04661-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	139830	240	30	-	26	auto:gs26
+rep-gs26-05222	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	156642	99	30	-	26	auto:gs26
+rep-gs26-05248	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	157338	297	30	-	26	auto:gs26
+rep-gs26-05268-side	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	158048	94	30	-	26	auto:gs26
+rep-gs26-05447	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	163350	255	30	-	26	auto:gs26
+rep-gs26-06302	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	189072	168	30	-	26	auto:gs26
+rep-gs26-06930	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	207825	375	30	-	26	auto:gs26
+rep-gs26-06958-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	208728	234	30	-	26	auto:gs26
+rep-gs26-06985	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	209484	366	30	-	26	auto:gs26
+rep-gs26-07244	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	217254	216	30	-	26	auto:gs26
+rep-gs26-08244	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	247140	450	30	-	26	auto:gs26
+rep-gs26-08506-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	255168	236	30	-	26	auto:gs26
+rep-gs26-08534	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	255849	318	30	-	26	auto:gs26
+rep-gs26-08556-replay	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	256673	52	30	-	26	auto:gs26
+rep-gs26-08771	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	263010	174	30	-	26	auto:gs26
+rep-gs26-08783-side	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	263492	167	30	-	26	auto:gs26
+rep-gs26-09675	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	290184	237	30	-	26	auto:gs26
+rep-gs26-09713	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	291285	240	30	-	26	auto:gs26
+rep-gs26-09788	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	293574	372	30	-	26	auto:gs26
+rep-gs26-09865	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	295884	246	30	-	26	auto:gs26
+rep-gs26-09954	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	298524	228	30	-	26	auto:gs26
+rep-gs26-10260	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	307734	216	30	-	26	auto:gs26
+rep-gs26-10285-wide	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	308538	249	30	-	26	auto:gs26
+rep-gs26-10345	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Guerreros_vs._Senadores.webm	310302	246	30	-	26	auto:gs26
+rep-sm26-00513-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	15351	90	30	-	26	auto:sm26:clock
+rep-sm26-00561-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	16779	87	30	-	26	auto:sm26:clock
+rep-sm26-01042-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	31221	90	30	-	26	auto:sm26:clock
+rep-sm26-01146-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	34332	87	30	-	26	auto:sm26:clock
+rep-sm26-01210	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	36225	360	30	-	26	auto:sm26
+rep-sm26-01295-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	38805	90	30	-	26	auto:sm26:clock
+rep-sm26-01313	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	39345	165	30	-	26	auto:sm26
+rep-sm26-01335	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	39945	390	30	-	26	auto:sm26
+rep-sm26-01400	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	41835	420	30	-	26	auto:sm26
+rep-sm26-01575-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	47214	87	30	-	26	auto:sm26:clock
+rep-sm26-01731-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	51885	90	30	-	26	auto:sm26:clock
+rep-sm26-02440-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	73155	87	30	-	26	auto:sm26:clock
+rep-sm26-02605-pitch	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	78126	54	30	-	26	auto:sm26:clock
+rep-sm26-02795	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	83775	255	30	-	26	auto:sm26
+rep-sm26-02927	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	87735	255	30	-	26	auto:sm26
+rep-sm26-03357	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	100635	195	30	-	26	auto:sm26
+rep-sm26-03374	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	101145	150	30	-	26	auto:sm26
+rep-sm26-03516	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	105405	285	30	-	26	auto:sm26
+rep-sm26-03731	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	111855	375	30	-	26	auto:sm26
+rep-sm26-03873	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	116115	174	30	-	26	auto:sm26
+rep-sm26-03892	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	116655	285	30	-	26	auto:sm26
+rep-sm26-05336	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	160005	270	30	-	26	auto:sm26
+rep-sm26-05402	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	162000	306	30	-	26	auto:sm26
+rep-sm26-05471	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	164055	345	30	-	26	auto:sm26
+rep-sm26-05556	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	166605	285	30	-	26	auto:sm26
+rep-sm26-05962	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	178785	255	30	-	26	auto:sm26
+rep-sm26-06788	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	203565	285	30	-	26	auto:sm26
+rep-sm26-08657	https://upload.wikimedia.org/wikipedia/commons/0/00/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Senadores_VS._Marineros.webm	259650	465	30	-	26	auto:sm26
+rep-baz24-00003	https://upload.wikimedia.org/wikipedia/commons/8/83/Travis_Bazzana_Grand_Slam_Home_Run_%2853896845773%29.webm	@1.600	1.900s	src	-	25	-
+rep-baz24-00004-run	https://upload.wikimedia.org/wikipedia/commons/8/83/Travis_Bazzana_Grand_Slam_Home_Run_%2853896845773%29.webm	@3.500	5.400s	src	-	25	-
+rep-car15-00004	https://upload.wikimedia.org/wikipedia/commons/9/91/MCarpenter_hits_ball_2015.ogv	@3.300	2.300s	src	-	25	-
+rep-car15-00011-slow	https://upload.wikimedia.org/wikipedia/commons/9/91/MCarpenter_hits_ball_2015.ogv	@8.700	3.300s	src	-	25	-
+rep-hey15-00003	https://upload.wikimedia.org/wikipedia/commons/4/4e/Heyward_hits_ball_2015.webm	@2.300	2.700s	src	-	25	-
+rep-hey15-00017-slow	https://upload.wikimedia.org/wikipedia/commons/4/4e/Heyward_hits_ball_2015.webm	@14.600	3.900s	src	-	25	-
+rep-luc15-00003	https://upload.wikimedia.org/wikipedia/commons/3/3f/Lucroy.ogv	@1.600	2.600s	src	-	25	-
+rep-luc15-00009-slow	https://upload.wikimedia.org/wikipedia/commons/3/3f/Lucroy.ogv	@8.450	1.750s	src	-	25	-
+rep-luc15-00005-catcher	https://upload.wikimedia.org/wikipedia/commons/3/3f/Lucroy.ogv	@4.200	2.800s	src	-	25	-
+rep-con19-00002	https://upload.wikimedia.org/wikipedia/commons/d/d2/Conforto_swing_2019.webm	@1.000	1.950s	src	-	25	-
+rep-ped14-00006	https://upload.wikimedia.org/wikipedia/commons/b/b0/Dustin_PedroiaBatting.ogv	@5.000	1.700s	src	-	25	-
+rep-wet26-00007	https://upload.wikimedia.org/wikipedia/commons/e/eb/Wetherholt_homerun_and_first_hit.webm.360p.webm	@5.300	2.600s	src	-	25	-
+rep-yos18-00002	https://upload.wikimedia.org/wikipedia/commons/0/0a/%E3%80%90%E3%82%B8%E3%83%A3%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%84%E3%80%91%E5%90%89%E5%B7%9D%E5%B0%9A%E8%BC%9D%E3%80%8C%E3%83%AC%E3%82%AE%E3%83%A5%E3%83%A9%E3%83%BC%E5%A5%AA%E5%8F%96%E3%81%B8%EF%BC%81%E6%8A%80%E3%81%82%E3%82%8A%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AA%E3%83%BC%E3%80%8D%E3%83%A4%C3%97%E5%B7%A8_%EF%BC%A0%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E7%AB%8B%E9%B4%A8%E6%B1%A0%E9%87%8E%E7%90%83%E5%A0%B4_2018.5.16.webm	@0.300	2.650s	src	-	25	-
+rep-sak18-00005	https://upload.wikimedia.org/wikipedia/commons/e/e3/%E3%80%90%E3%82%B8%E3%83%A3%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%84%E3%80%91%E5%9D%82%E6%9C%AC%E5%8B%87%E4%BA%BA%E3%80%8C%E6%89%93%E7%82%B9%E8%8D%92%E7%A8%BC%E3%81%8E%EF%BC%81%E3%83%9C%E3%83%86%E3%83%9C%E3%83%86%E3%82%82%E6%8A%9C%E3%81%91%E3%81%A1%E3%82%83%E3%81%86%E3%82%93%E3%81%A7%E3%81%99%E2%80%A6%EF%BD%97%E3%80%8D%E3%83%A4%C3%97%E5%B7%A8_%EF%BC%A0%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E7%AB%8B%E9%B4%A8%E6%B1%A0%E9%87%8E%E7%90%83%E5%A0%B4_2018.5.16.webm	@1.900	5.100s	src	-	25	-
+rep-tan18-00013	https://upload.wikimedia.org/wikipedia/commons/b/bc/20180602_%E7%94%B0%E4%B8%AD%E5%BA%83%E8%BC%94%E7%9B%97%E5%A1%81_%E5%BA%83%E5%B3%B6%E6%9D%B1%E6%B4%8B%E3%82%AB%E3%83%BC%E3%83%97.webm	@6.800	7.100s	src	-	25	-
+rep-ogi18-00030	https://upload.wikimedia.org/wikipedia/commons/f/fa/20180519_%E8%8D%BB%E9%87%8E%E8%B2%B4%E5%8F%B8%E7%9B%97%E5%A1%81%E6%88%90%E5%8A%9F.webm	@23.500	7.400s	src	-	25	-
+rep-ogi18-00003	https://upload.wikimedia.org/wikipedia/commons/f/fa/20180519_%E8%8D%BB%E9%87%8E%E8%B2%B4%E5%8F%B8%E7%9B%97%E5%A1%81%E6%88%90%E5%8A%9F.webm	@0.000	5.600s	src	-	25	-
+rep-nis18-00010	https://upload.wikimedia.org/wikipedia/commons/b/b2/20180524_%E8%A5%BF%E5%B7%9D%E9%81%A5%E8%BC%9D%E4%B8%89%E5%A1%81%E6%89%93_%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%A5%E6%9C%AC%E3%83%8F%E3%83%A0%E3%83%95%E3%82%A1%E3%82%A4%E3%82%BF%E3%83%BC%E3%82%BA.webm	@8.000	2.600s	src	-	25	-
+rep-nis18-00022	https://upload.wikimedia.org/wikipedia/commons/b/b2/20180524_%E8%A5%BF%E5%B7%9D%E9%81%A5%E8%BC%9D%E4%B8%89%E5%A1%81%E6%89%93_%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%A5%E6%9C%AC%E3%83%8F%E3%83%A0%E3%83%95%E3%82%A1%E3%82%A4%E3%82%BF%E3%83%BC%E3%82%BA.webm	@20.300	2.700s	src	-	25	-
+rep-nis18-00036	https://upload.wikimedia.org/wikipedia/commons/b/b2/20180524_%E8%A5%BF%E5%B7%9D%E9%81%A5%E8%BC%9D%E4%B8%89%E5%A1%81%E6%89%93_%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%A5%E6%9C%AC%E3%83%8F%E3%83%A0%E3%83%95%E3%82%A1%E3%82%A4%E3%82%BF%E3%83%BC%E3%82%BA.webm	@34.600	2.250s	src	-	25	-
+rep-fuk18-00075	https://upload.wikimedia.org/wikipedia/commons/c/c2/%E7%A6%8F%E6%B5%A6%E5%92%8C%E4%B9%9F%E5%8B%9D%E3%81%A1%E8%B6%8A%E3%81%97%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AA%E3%83%BC%E3%83%92%E3%83%83%E3%83%88_%E9%80%9A%E7%AE%971985%E5%AE%89%E6%89%93_20180722.webm	@73.900	2.300s	src	-	25	-
+rep-fuk18-00147	https://upload.wikimedia.org/wikipedia/commons/c/c2/%E7%A6%8F%E6%B5%A6%E5%92%8C%E4%B9%9F%E5%8B%9D%E3%81%A1%E8%B6%8A%E3%81%97%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AA%E3%83%BC%E3%83%92%E3%83%83%E3%83%88_%E9%80%9A%E7%AE%971985%E5%AE%89%E6%89%93_20180722.webm	@146.000	2.200s	src	-	25	-
+rep-fuk18-00181	https://upload.wikimedia.org/wikipedia/commons/c/c2/%E7%A6%8F%E6%B5%A6%E5%92%8C%E4%B9%9F%E5%8B%9D%E3%81%A1%E8%B6%8A%E3%81%97%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AA%E3%83%BC%E3%83%92%E3%83%83%E3%83%88_%E9%80%9A%E7%AE%971985%E5%AE%89%E6%89%93_20180722.webm	@180.000	2.200s	src	-	25	-
+rep-fuk18-00106	https://upload.wikimedia.org/wikipedia/commons/c/c2/%E7%A6%8F%E6%B5%A6%E5%92%8C%E4%B9%9F%E5%8B%9D%E3%81%A1%E8%B6%8A%E3%81%97%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AA%E3%83%BC%E3%83%92%E3%83%83%E3%83%88_%E9%80%9A%E7%AE%971985%E5%AE%89%E6%89%93_20180722.webm	@104.000	2.600s	src	-	25	-
+rep-fuk18-00216	https://upload.wikimedia.org/wikipedia/commons/c/c2/%E7%A6%8F%E6%B5%A6%E5%92%8C%E4%B9%9F%E5%8B%9D%E3%81%A1%E8%B6%8A%E3%81%97%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AA%E3%83%BC%E3%83%92%E3%83%83%E3%83%88_%E9%80%9A%E7%AE%971985%E5%AE%89%E6%89%93_20180722.webm	@214.800	2.050s	src	-	25	-
+rep-tam18-00031	https://upload.wikimedia.org/wikipedia/commons/7/72/%E7%94%B0%E6%9D%91%E9%BE%8D%E5%BC%98%E3%81%A8%E3%81%A9%E3%82%81%E3%81%AE%E3%82%B9%E3%83%AA%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%A9%E3%83%B3%E2%99%AA20180722.webm	@29.400	2.400s	src	-	25	-
+rep-tam18-00067	https://upload.wikimedia.org/wikipedia/commons/7/72/%E7%94%B0%E6%9D%91%E9%BE%8D%E5%BC%98%E3%81%A8%E3%81%A9%E3%82%81%E3%81%AE%E3%82%B9%E3%83%AA%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%A9%E3%83%B3%E2%99%AA20180722.webm	@65.800	2.200s	src	-	25	-
+rep-tam18-00124	https://upload.wikimedia.org/wikipedia/commons/7/72/%E7%94%B0%E6%9D%91%E9%BE%8D%E5%BC%98%E3%81%A8%E3%81%A9%E3%82%81%E3%81%AE%E3%82%B9%E3%83%AA%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%A9%E3%83%B3%E2%99%AA20180722.webm	@123.200	1.800s	src	-	25	-
+rep-suz17-00056	https://upload.wikimedia.org/wikipedia/commons/5/59/%E5%8D%83%E8%91%89%E3%83%AD%E3%83%83%E3%83%86%E9%88%B4%E6%9C%A8%E5%A4%A7%E5%9C%B0_%E6%89%93%E5%B8%AD%E3%81%AB%E5%85%A5%E3%82%8B%E9%9A%9B%E3%81%AE%E3%83%AB%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3.webm	@36.000	50.000s	src	-	25	-
+rep-sei22-00090	https://upload.wikimedia.org/wikipedia/commons/1/1a/%E5%B9%BC%E3%81%84%E5%B0%91%E5%B9%B4%E3%81%AE%E6%A7%98%E3%81%AA%E9%9B%B0%E5%9B%B2%E6%B0%97%E3%81%AE%E6%B8%85%E5%AE%AE%E9%81%B8%E6%89%8B%EF%BC%81%E3%82%B5%E3%83%BC%E3%83%89%E5%AE%88%E5%82%99%E4%B8%AD%E3%81%AE%E6%A7%8B%E3%81%88%E6%96%B9%E3%80%90%E3%82%AA%E3%83%BC%E3%83%AB%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B2%E3%83%BC%E3%83%A0%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%92%E3%80%91.webm	@76.000	42.000s	src	-	25	-
+rep-ms26-02649	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Marineros_de_Carabobo_Vs._Senadores_de_Caracas.webm	@2647.000	8.800s	src	-	25	-
+rep-ms26-05098	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Marineros_de_Carabobo_Vs._Senadores_de_Caracas.webm	@5096.200	8.200s	src	-	25	-
+rep-ms26-05933	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Marineros_de_Carabobo_Vs._Senadores_de_Caracas.webm	@5931.000	7.100s	src	-	25	-
+rep-ms26-07000	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Marineros_de_Carabobo_Vs._Senadores_de_Caracas.webm	@6999.000	7.400s	src	-	25	-
+rep-ms26-07873	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Marineros_de_Carabobo_Vs._Senadores_de_Caracas.webm	@7871.000	8.000s	src	-	25	-
+rep-ms26-07436-replay	https://upload.wikimedia.org/wikipedia/commons/2/26/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Marineros_de_Carabobo_Vs._Senadores_de_Caracas.webm	@7435.750	7.150s	src	-	25	-
+rep-dc26-01816-pa	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	@1816.200	104.800s	src	-	28	auto:dc26
+rep-dc26-02774-pa	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	@2774.000	77.500s	src	-	28	auto:dc26
+rep-dc26-03017-pa	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	@3016.800	150.200s	src	-	28	auto:dc26
+rep-dc26-02231-pa	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	@2231.000	155.000s	src	-	28	auto:dc26
+rep-dc26-01377-pa	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	@1376.600	104.400s	src	-	28	auto:dc26
+rep-dc26-03503-pa	https://upload.wikimedia.org/wikipedia/commons/2/24/Liga_Mayor_de_B%C3%A9isbol_Profesional_-_Delfines_de_La_Guaira_Vs._Caciques_DC.webm	@3503.000	81.000s	src	-	28	auto:dc26

@@ -2,7 +2,7 @@ name: Trim film
 on:
   push:
     branches: [film-cuts]
-    paths: [cuts.tsv, cut.sh, .github/workflows/cut.yml]
+    paths: [README.md, cuts.tsv, cut.sh, .github/workflows/cut.yml]
 permissions:
   contents: write
 concurrency:

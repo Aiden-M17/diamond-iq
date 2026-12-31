@@ -1,0 +1,62 @@
+# Publishes the site after every check passes on main. To go back to an earlier version, see docs/release.md.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: 'Full commit ID from main to publish again. Leave empty for the latest.'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/check.yml
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: Use an earlier commit from main
+        if: inputs.commit != ''
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo 'Use the full 40-character commit ID.'; exit 1; }
+          git merge-base --is-ancestor "$COMMIT" origin/main || { echo 'That commit is not on main.'; exit 1; }
+          git checkout --detach "$COMMIT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm run validate:content && npm test && npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          # Both values are public by design: every visitor's browser receives them. The database rules protect the data.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://utjxfjvlzijqbvcvkhze.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_F2bwuDYSwVu973vtNzUc1A_pIy4D4KA' }}
+      - name: Only the finished site may be published
+        run: '! find dist -name "*.map" -o -name ".env*" | grep .'
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

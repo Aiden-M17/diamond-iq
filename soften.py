@@ -36,7 +36,7 @@ cap = cv2.VideoCapture(src); W, H = int(cap.get(3)), int(cap.get(4)); plans = []
 if segs[0].startswith('auto:'):  # auto:game or auto:game:clock. The pitch camera gets its board softened, other views get everything above the field.
     game, *rest = segs[0].split(':')[1:]; ref = np.array(json.load(open('views.json'))[game], np.int16)
     for a, b, d in shots(src, ref): plans.append((a, b, BOARD[rest[0] if rest else game] if d < 14 else None)); print(a, b, round(float(d)), 'pitch camera' if d < 14 else 'other')
-    segs = []
+    segs = segs[1:]
 for s in segs:
     p = s.split(':'); plans.append((int(p[0]), int(p[1]), None if p[2] == 'above' else [float(v) for v in p[2:6]]))
 pipe = subprocess.Popen(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', fps, '-i', '-', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', crf, '-g', '6', '-bf', '0', '-movflags', '+faststart', out], stdin=subprocess.PIPE)

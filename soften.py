@@ -81,11 +81,11 @@ for f, raw in frames():
             x0, y0, x1, y1 = 0, 0, W, int(top.max()) + 14
         if y1 - y0 < 8: continue
         pad = 40; X0, Y0, X1, Y1 = max(0, x0 - pad), max(0, y0 - pad), min(W, x1 + pad), min(H, y1 + pad); c = f[Y0:Y1, X0:X1]
-        keep = np.zeros(c.shape[:2], np.float32) if bare else people(c, 2.0 if box else 1.0); sig = 16 if box else 28
+        keep = np.zeros(c.shape[:2], np.float32) if bare else people(c, 2.0 if box else 1.0); sig = max(16, 0.14 * (y1 - y0)) if box else 28  # a big box is a close view with big letters
         near = 1 - keep; soft = cv2.GaussianBlur(c.astype(np.float32) * near[..., None], (0, 0), sig) / np.maximum(cv2.GaussianBlur(near, (0, 0), sig), 1e-3)[..., None]  # blur the board without smearing players into it
         area = np.zeros(c.shape[:2], np.float32); area[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = 1
         if not box: area *= np.arange(Y0, Y1)[:, None] < top[None, X0:X1] + 10
-        move = ball([None if r is None else r[Y0:Y1, X0:X1] for r in raw], 3); area = cv2.GaussianBlur(area, (0, 0), 2.5) * (near if move is None else shown(move, near))
+        move = None if sig > 28 else ball([None if r is None else r[Y0:Y1, X0:X1] for r in raw], 3); area = cv2.GaussianBlur(area, (0, 0), 2.5) * (near if move is None else shown(move, near))
         f[Y0:Y1, X0:X1] = (c * (1 - area[..., None]) + soft * area[..., None]).clip(0, 255).astype(np.uint8)
     pipe.stdin.write(f.tobytes()); k += 1
 pipe.stdin.close(); sys.exit(pipe.wait())

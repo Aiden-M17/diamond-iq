@@ -4,7 +4,9 @@ set -uo pipefail
 mkdir -p film posters
 UA="DiamondIQ-film-trim/1.0"; TMP="${RUNNER_TEMP:-/tmp}"; : > report.txt
 say() { echo "$*" | tee -a report.txt; }
-row() { grep -P "^$1\t" cuts.tsv | sha256sum | cut -c1-16; }
+# The key for a softened clip also covers the way it is softened (SOFT), so a better method makes new cuts.
+SOFT=ball-1
+row() { { grep -P "^$1\t" cuts.tsv; [[ $(grep -P "^$1\t" cuts.tsv | cut -f8) == auto:* ]] && echo $SOFT; } | sha256sum | cut -c1-16; }
 # A clip is current when its key file matches its row in cuts.tsv, so changing a row makes a new cut.
 good() { [[ -s "film/$1.mp4" && $(stat -c %s "film/$1.mp4") -gt 5000 && $(cat "keys/$1" 2>/dev/null) == "$(row "$1")" ]]; }
 save() { mkdir -p keys reports; cp report.txt "reports/${SHARD:-0}.txt"; git add film posters keys reports; git diff --cached --quiet || { git commit -qm "Add trimmed clips"; for n in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && return 0; sleep 5; done; echo 'could not push'; LOST=1; }; }

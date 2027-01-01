@@ -26,4 +26,5 @@ jobs:
         run: |
           git config user.name "Diamond IQ Editors"
           git config user.email "editors@diamond-iq.invalid"
+          git pull -q --ff-only
           bash cut.sh

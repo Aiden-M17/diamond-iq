@@ -7,7 +7,7 @@ say() { echo "$*" | tee -a report.txt; }
 row() { grep -P "^$1\t" cuts.tsv | sha256sum | cut -c1-16; }
 # A clip is current when its key file matches its row in cuts.tsv, so changing a row makes a new cut.
 good() { [[ -s "film/$1.mp4" && $(stat -c %s "film/$1.mp4") -gt 5000 && $(cat "keys/$1" 2>/dev/null) == "$(row "$1")" ]]; }
-save() { mkdir -p keys reports; cp report.txt "reports/${SHARD:-0}.txt"; git add film posters keys reports; git diff --cached --quiet || { git commit -qm "Add trimmed clips"; for n in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done; }; }
+save() { mkdir -p keys reports; cp report.txt "reports/${SHARD:-0}.txt"; git add film posters keys reports; git diff --cached --quiet || { git commit -qm "Add trimmed clips"; for n in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && return 0; sleep 5; done; echo 'could not push'; LOST=1; }; }
 fetch() {
   local url=$1 out=$2 code wait try
   for try in 1 2 3 4 5 6; do
@@ -43,3 +43,4 @@ while read -r url; do
   save; sleep 10
 done < <(cut -f2 cuts.tsv | awk '!s[$0]++' | awk -v n="${SHARDS:-1}" -v i="${SHARD:-0}" 'NR%n==i')
 save
+exit ${LOST:-0}

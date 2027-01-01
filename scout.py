@@ -15,7 +15,7 @@ def get(url, out):
     return False
 def step(name, src, every):
     os.makedirs('sheets', exist_ok=True)
-    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', src, '-vf', f"fps=1/{every},scale=240:-2,drawtext=text='%{{eif\\:t\\:d}}':fontcolor=yellow:fontsize=20:box=1:boxcolor=black,tile=8x10", f'sheets/{name}-%d.jpg'])
+    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', src, '-vf', f"fps=1/{every},scale=240:-2,drawtext=text='%{{eif\\:t\\:d}}':fontcolor=yellow:fontsize=20:box=1:boxcolor=black,tile=8x10", '-q:v', '8', f'sheets/{name}-%d.jpg'])
 def scout(name, url, work, every=None):
     src = f'{work}/src'
     if not get(url, src): print(name, 'not fetched', flush=True); return
@@ -42,6 +42,6 @@ def scout(name, url, work, every=None):
         part = rest[i:i + per]; sheet = np.zeros(((len(part) + cols - 1) // cols * H, cols * W, 3), np.uint8)
         for j, (t, m, d, _) in enumerate(part):
             c = m.copy(); cv2.rectangle(c, (0, 0), (42, 11), (0, 0, 0), -1); cv2.putText(c, f'{t:.0f}', (2, 9), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 255, 255), 1); y, x = j // cols * H, j % cols * W; sheet[y:y + H, x:x + W] = c
-        cv2.imwrite(f'sheets/{name}-{i // per + 1}.jpg', sheet, [cv2.IMWRITE_JPEG_QUALITY, 82])
+        cv2.imwrite(f'sheets/{name}-{i // per + 1}.jpg', sheet, [cv2.IMWRITE_JPEG_QUALITY, 60])
 for line in open(sys.argv[1]):
     if line.strip(): n, u, *e = line.rstrip('\n').split('\t'); scout(n, u, os.environ.get('RUNNER_TEMP', '/tmp'), *e); time.sleep(5)

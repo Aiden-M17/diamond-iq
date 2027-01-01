@@ -1,5 +1,6 @@
 """Softens advertising boards in a trimmed clip and keeps every person sharp. Usage: soften.py in out fps crf segment...
-A segment is start:end:x:y:w:h with times in frames and the box in fractions of the picture, or start:end:above to soften everything above the field."""
+A segment is start:end:x:y:w:h with times in frames and the box in fractions of the picture, start:end:above to soften everything above the field, start:end:wall for the same without keeping small moving things,
+or start:end:top:l0:r0:l1:r1 for everything above a line, given as its left and right height at the start and at the end."""
 import json, sys, subprocess, numpy as np, cv2
 from ultralytics import YOLO
 src, out, fps, crf, *segs = sys.argv[1:]
@@ -46,7 +47,7 @@ if segs[0].startswith('auto:'):  # auto:game, auto:game:clock (only the small be
         print(a, b, round(float(d), 2), 'pitch camera' if d < near else 'other')
     segs = segs[1:]
 for s in segs:
-    p = s.split(':'); plans.append((int(p[0]), int(p[1]), None if p[2] == 'above' else [float(v) for v in p[2:6]] + (['all'] if p[6:] == ['all'] else [])))
+    p = s.split(':'); plans.append((int(p[0]), int(p[1]), None if p[2] == 'above' else 'wall' if p[2] == 'wall' else tuple(float(v) for v in p[3:7]) if p[2] == 'top' else [float(v) for v in p[2:6]] + (['all'] if p[6:] == ['all'] else [])))
 pipe = subprocess.Popen(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', fps, '-i', '-', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', crf, '-g', '6', '-bf', '0', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 def ball(raw, j):
     """Small bright things that are somewhere else in the pictures before and after: a ball in flight. Repeated pictures are skipped."""
@@ -73,10 +74,12 @@ k, hold = 0, {}
 for f, raw in frames():
     for a, b, box in plans:
         if not a <= k < b: continue
+        line = box if isinstance(box, (str, tuple)) else None; box = None if line else box
         bare = box is not None and len(box) > 4  # start:end:x:y:w:h:all softens people in the box too
         if box: x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int((box[0] + box[2]) * W), int((box[1] + box[3]) * H)
         else:
-            top = skyline(f); old = hold.get(a); top = old if top is None else top if old is None else 0.25 * old + 0.75 * top; hold[a] = top
+            if isinstance(line, tuple): u = (k - a) / max(1, b - 1 - a); top = np.linspace(line[0] + u * (line[2] - line[0]), line[1] + u * (line[3] - line[1]), W) * H
+            else: top = skyline(raw[3]); old = hold.get(a); top = old if top is None else top if old is None else 0.25 * old + 0.75 * top; hold[a] = top
             if top is None: continue
             x0, y0, x1, y1 = 0, 0, W, int(top.max()) + 14
         if y1 - y0 < 8: continue
@@ -85,7 +88,7 @@ for f, raw in frames():
         near = 1 - keep; soft = cv2.GaussianBlur(c.astype(np.float32) * near[..., None], (0, 0), sig) / np.maximum(cv2.GaussianBlur(near, (0, 0), sig), 1e-3)[..., None]  # blur the board without smearing players into it
         area = np.zeros(c.shape[:2], np.float32); area[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = 1
         if not box: area *= np.arange(Y0, Y1)[:, None] < top[None, X0:X1] + 10
-        move = None if sig > 28 else ball([None if r is None else r[Y0:Y1, X0:X1] for r in raw], 3); area = cv2.GaussianBlur(area, (0, 0), 2.5) * (near if move is None else shown(move, near))
+        move = None if sig > 28 or line else ball([None if r is None else r[Y0:Y1, X0:X1] for r in raw], 3); area = cv2.GaussianBlur(area, (0, 0), 2.5) * (near if move is None else shown(move, near))
         f[Y0:Y1, X0:X1] = (c * (1 - area[..., None]) + soft * area[..., None]).clip(0, 255).astype(np.uint8)
     pipe.stdin.write(f.tobytes()); k += 1
 pipe.stdin.close(); sys.exit(pipe.wait())
